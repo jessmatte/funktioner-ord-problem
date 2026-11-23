@@ -153,28 +153,29 @@
 
                         <!-- CALCULATOR KEYPAD -->
                         <div class="grid grid-cols-4 gap-1.5 text-base font-semibold">
-                            <button type="button" onclick="calcClear()" class="py-2 rounded-lg bg-rose-500/20 dark:text-rose-400 text-rose-700 hover:bg-rose-500/30 transition">C</button>
+                            <button type="button" onclick="calcClear()" class="col-span-2 py-2 rounded-lg bg-rose-500/20 dark:text-rose-400 text-rose-700 hover:bg-rose-500/30 transition">C</button>
                             <button type="button" onclick="calcBackspace()" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-200 dark:text-slate-200 text-slate-800 hover:opacity-80 transition"><i class="fa-solid fa-delete-left"></i></button>
                             <button type="button" onclick="calcOp('/')" class="py-2 rounded-lg bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 hover:bg-indigo-600/30 transition">÷</button>
-                            <button type="button" onclick="calcOp('*')" class="py-2 rounded-lg bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 hover:bg-indigo-600/30 transition">·</button>
 
                             <button type="button" onclick="calcDigit('7')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">7</button>
                             <button type="button" onclick="calcDigit('8')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">8</button>
                             <button type="button" onclick="calcDigit('9')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">9</button>
-                            <button type="button" onclick="calcOp('-')" class="py-2 rounded-lg bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 hover:bg-indigo-600/30 transition">−</button>
+                            <button type="button" onclick="calcOp('*')" class="py-2 rounded-lg bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 hover:bg-indigo-600/30 transition">×</button>
 
                             <button type="button" onclick="calcDigit('4')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">4</button>
                             <button type="button" onclick="calcDigit('5')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">5</button>
                             <button type="button" onclick="calcDigit('6')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">6</button>
-                            <button type="button" onclick="calcOp('+')" class="py-2 rounded-lg bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 hover:bg-indigo-600/30 transition">+</button>
+                            <button type="button" onclick="calcOp('-')" class="py-2 rounded-lg bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 hover:bg-indigo-600/30 transition">−</button>
 
                             <button type="button" onclick="calcDigit('1')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">1</button>
                             <button type="button" onclick="calcDigit('2')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">2</button>
                             <button type="button" onclick="calcDigit('3')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">3</button>
-                            <button type="button" onclick="calcEquals()" class="row-span-2 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition flex items-center justify-center">=</button>
+                            <button type="button" onclick="calcOp('+')" class="py-2 rounded-lg bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 hover:bg-indigo-600/30 transition">+</button>
 
-                            <button type="button" onclick="calcDigit('0')" class="col-span-2 py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">0</button>
+                            <button type="button" onclick="calcNegate()" title="Negativt tal" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-200 dark:text-amber-300 text-amber-800 hover:opacity-80 transition">(-)</button>
+                            <button type="button" onclick="calcDigit('0')" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">0</button>
                             <button type="button" onclick="calcDecimal()" class="py-2 rounded-lg dark:bg-slate-800 bg-slate-100 dark:text-white text-slate-900 hover:opacity-80 transition">,</button>
+                            <button type="button" onclick="calcEquals()" class="py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">=</button>
                         </div>
                     </div>
                 </div>
@@ -885,18 +886,23 @@
         let calcPrev = null;
         let calcOperator = null;
         let calcResetNext = false;
+        let calcLastExpr = "";
+
+        function formatCalcNum(str) {
+            return String(str).replace('.', ',').replace('-', MINUS);
+        }
 
         function updateCalcUI() {
             const disp = document.getElementById('calc-display');
             const hist = document.getElementById('calc-history');
             if (!disp || !hist) return;
 
-            disp.innerText = calcCurrent.replace('.', ',');
+            disp.innerText = formatCalcNum(calcCurrent);
             if (calcPrev !== null && calcOperator) {
-                const opSym = { '+': '+', '-': MINUS, '*': '·', '/': '÷' }[calcOperator] || calcOperator;
-                hist.innerText = `${String(calcPrev).replace('.', ',')} ${opSym}`;
+                const opSym = { '+': '+', '-': MINUS, '*': '×', '/': '÷' }[calcOperator] || calcOperator;
+                hist.innerText = `${formatCalcNum(calcPrev)} ${opSym}`;
             } else {
-                hist.innerText = "";
+                hist.innerText = calcLastExpr;
             }
         }
 
@@ -905,6 +911,7 @@
             calcPrev = null;
             calcOperator = null;
             calcResetNext = false;
+            calcLastExpr = "";
             updateCalcUI();
         }
 
@@ -912,10 +919,26 @@
             if (calcResetNext || calcCurrent === "Fel") {
                 calcCurrent = "0";
                 calcResetNext = false;
-            } else if (calcCurrent.length <= 1 || (calcCurrent.length === 2 && calcCurrent.startsWith('-'))) {
+                calcLastExpr = "";
+            } else if (calcCurrent === "-" || calcCurrent.length <= 1 || (calcCurrent.length === 2 && calcCurrent.startsWith('-'))) {
                 calcCurrent = "0";
             } else {
                 calcCurrent = calcCurrent.slice(0, -1);
+            }
+            updateCalcUI();
+        }
+
+        function calcNegate() {
+            if (calcCurrent === "Fel" || calcResetNext || calcCurrent === "0") {
+                calcCurrent = "-";
+                calcResetNext = false;
+                if (calcPrev === null) calcLastExpr = "";
+            } else if (calcCurrent === "-") {
+                calcCurrent = "0";
+            } else if (calcCurrent.startsWith('-')) {
+                calcCurrent = calcCurrent.slice(1);
+            } else {
+                calcCurrent = "-" + calcCurrent;
             }
             updateCalcUI();
         }
@@ -924,9 +947,12 @@
             if (calcResetNext || calcCurrent === "Fel") {
                 calcCurrent = d;
                 calcResetNext = false;
+                if (calcPrev === null) calcLastExpr = "";
             } else if (calcCurrent === "0") {
                 calcCurrent = d;
-            } else if (calcCurrent.length < 12) {
+            } else if (calcCurrent === "-0") {
+                calcCurrent = "-" + d;
+            } else if (calcCurrent.length < 13) {
                 calcCurrent += d;
             }
             updateCalcUI();
@@ -936,6 +962,9 @@
             if (calcResetNext || calcCurrent === "Fel") {
                 calcCurrent = "0.";
                 calcResetNext = false;
+                if (calcPrev === null) calcLastExpr = "";
+            } else if (calcCurrent === "-") {
+                calcCurrent = "-0.";
             } else if (!calcCurrent.includes('.')) {
                 calcCurrent += ".";
             }
@@ -951,6 +980,7 @@
         }
 
         function calcOp(op) {
+            if (calcCurrent === "-") return;
             const val = parseFloat(calcCurrent);
             if (isNaN(val)) return;
 
@@ -961,6 +991,7 @@
                     calcPrev = null;
                     calcOperator = null;
                     calcResetNext = true;
+                    calcLastExpr = "";
                     updateCalcUI();
                     return;
                 }
@@ -973,13 +1004,18 @@
 
             calcOperator = op;
             calcResetNext = true;
+            calcLastExpr = "";
             updateCalcUI();
         }
 
         function calcEquals() {
-            if (calcPrev === null || !calcOperator) return;
+            if (calcPrev === null || !calcOperator || calcCurrent === "-") return;
             const val = parseFloat(calcCurrent);
             if (isNaN(val)) return;
+
+            const opSym = { '+': '+', '-': MINUS, '*': '×', '/': '÷' }[calcOperator] || calcOperator;
+            const rhsFormatted = val < 0 ? `(${formatCalcNum(val)})` : formatCalcNum(val);
+            calcLastExpr = `${formatCalcNum(calcPrev)} ${opSym} ${rhsFormatted} =`;
 
             const res = computeCalcStep(calcPrev, val, calcOperator);
             if (isNaN(res)) {
@@ -2054,7 +2090,7 @@
             if (calcPanel && !calcPanel.classList.contains('hidden') && !isInputFocused) {
                 if (/^[0-9]$/.test(e.key)) { e.preventDefault(); calcDigit(e.key); return; }
                 if (e.key === ',' || e.key === '.') { e.preventDefault(); calcDecimal(); return; }
-                if (['+', '-', '*', '/'].includes(e.key)) { e.preventDefault(); calcOp(e.key); return; }
+                if (['+', '-', '*', '/'].includes(e.key)) { e.preventDefault(); if (e.key === '-' && (calcResetNext || (calcPrev === null && calcCurrent === "0"))) { calcNegate(); } else { calcOp(e.key); } return; }
                 if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calcEquals(); return; }
                 if (e.key === 'Backspace') { e.preventDefault(); calcBackspace(); return; }
                 if (e.key === 'Escape') { e.preventDefault(); closeAllDropdowns(); return; }
