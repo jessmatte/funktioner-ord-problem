@@ -378,7 +378,7 @@
                             <span>Fas 1 avklarad! (10 / 10)</span>
                         </div>
                         <p class="text-sm dark:text-emerald-100 text-emerald-950 font-normal">
-                            Fas 2 (Direkt) är nu upplåst. Där tränar du först på att beräkna och lösa ekvationer med givna funktioner (1–5) och sedan på att skriva egna funktioner och använda dem (6–8).
+                            Fas 2 (Direkt) är nu upplåst. Där tränar du först på att beräkna, lösa ekvationer och tolka varje deluppgift med givna funktioner (1–2) och sedan på att skriva egna funktioner och använda dem (3–4).
                         </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <button onclick="switchTab(2)" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-1.5 px-3 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-1.5">
@@ -398,19 +398,19 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- FLIK 2: FAS 2 — 2. Direkt (8 QUESTIONS WITH DELUPPGIFT a & b)     -->
+        <!-- FLIK 2: FAS 2 — 2. Direkt (4 QUESTIONS WITH SEQUENTIAL TOLKNING)  -->
         <!-- ================================================================= -->
         <section id="tab-content-2" class="tab-content h-full flex flex-col justify-between space-y-2 hidden">
             
             <div class="dark:bg-slate-950 bg-white border dark:border-slate-800 border-slate-300 rounded-xl px-4 py-1.5 flex justify-between items-center shrink-0 shadow-sm">
                 <div class="flex items-center gap-2.5">
                     <span class="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-900/70 text-blue-800 dark:text-blue-300 font-semibold text-xs sm:text-sm rounded-full border border-blue-300 dark:border-blue-700" id="d2-mode-badge">
-                        Fas 2 • Direkt: Beräkna, ställ upp och tolka
+                        Fas 2 • Direkt: Beräkna, ställ upp och tolka varje deluppgift
                     </span>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <span class="text-sm dark:text-slate-300 text-slate-700 font-semibold" id="d2-score">Klarade: 0 / 8</span>
+                    <span class="text-sm dark:text-slate-300 text-slate-700 font-semibold" id="d2-score">Klarade: 0 / 4</span>
                 </div>
             </div>
 
@@ -433,19 +433,23 @@
 
                         <!-- DELUPPGIFT a) & b) -->
                         <div class="space-y-2.5 pt-2 border-t dark:border-slate-800 border-slate-200">
-                            <div id="d2-prompt-a-wrap" class="flex items-start gap-2.5">
-                                <span class="px-2 py-0.5 rounded-md bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 border border-indigo-500/40 text-xs sm:text-sm font-bold shrink-0 mt-0.5">a)</span>
-                                <p class="text-base sm:text-lg font-bold dark:text-amber-300 text-amber-800 leading-snug" id="d2-prompt-a"></p>
+                            <div id="d2-prompt-a-wrap" class="space-y-1">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="px-2 py-0.5 rounded-md bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 border border-indigo-500/40 text-xs sm:text-sm font-bold shrink-0 mt-0.5">a)</span>
+                                    <p class="text-base sm:text-lg font-bold dark:text-amber-300 text-amber-800 leading-snug" id="d2-prompt-a"></p>
+                                </div>
+                                <p id="d2-interpret-prompt-a" class="hidden pl-9 text-sm font-semibold dark:text-indigo-300 text-indigo-700 leading-snug">
+                                    Tolka vad ditt svar på a) betyder i sammanhanget.
+                                </p>
                             </div>
 
-                            <div id="d2-prompt-b-wrap" class="flex items-start gap-2.5">
-                                <span class="px-2 py-0.5 rounded-md bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 border border-indigo-500/40 text-xs sm:text-sm font-bold shrink-0 mt-0.5">b)</span>
-                                <p class="text-base sm:text-lg font-bold dark:text-amber-300 text-amber-800 leading-snug" id="d2-prompt-b"></p>
-                            </div>
-
-                            <div id="d2-interpret-prompt" class="hidden pt-2 border-t dark:border-slate-800 border-slate-200">
-                                <p class="text-base font-semibold dark:text-indigo-300 text-indigo-700 leading-snug">
-                                    Tolka vad dina svar betyder i det här sammanhanget.
+                            <div id="d2-prompt-b-wrap" class="hidden space-y-1 pt-2 border-t dark:border-slate-800/70 border-slate-200">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="px-2 py-0.5 rounded-md bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 border border-indigo-500/40 text-xs sm:text-sm font-bold shrink-0 mt-0.5">b)</span>
+                                    <p class="text-base sm:text-lg font-bold dark:text-amber-300 text-amber-800 leading-snug" id="d2-prompt-b"></p>
+                                </div>
+                                <p id="d2-interpret-prompt-b" class="hidden pl-9 text-sm font-semibold dark:text-indigo-300 text-indigo-700 leading-snug">
+                                    Tolka vad ditt svar på b) betyder i sammanhanget.
                                 </p>
                             </div>
                         </div>
@@ -467,10 +471,10 @@
                             <span class="text-xs font-bold uppercase tracking-wider dark:text-emerald-400 text-emerald-700 flex items-center gap-1.5">
                                 <i class="fa-solid fa-pen-to-square"></i> Dina svar
                             </span>
-                            <span id="d2-right-subhint" class="text-xs dark:text-slate-400 text-slate-500">Skriv t.ex. K(8) = 3 000 i a) och x = 11 i b)</span>
+                            <span id="d2-right-subhint" class="text-xs dark:text-slate-400 text-slate-500">Börja med deluppgift a)</span>
                         </div>
 
-                        <!-- DELUPPGIFT a) INPUT ROW -->
+                        <!-- DELUPPGIFT a) INPUT + IMMEDIATE TOLKNING -->
                         <div id="d2-row-a" class="space-y-1.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs sm:text-sm font-semibold dark:text-slate-200 text-slate-800 flex items-center gap-1.5">
@@ -496,10 +500,25 @@
                                     <span>Rätta</span>
                                 </button>
                             </div>
+
+                            <!-- IMMEDIATE TOLKNING FOR DELUPPGIFT a) -->
+                            <div id="d2-interpret-box-a" class="hidden dark:bg-slate-900 bg-slate-100 border-2 border-indigo-500 rounded-xl p-2.5 space-y-1.5">
+                                <div class="text-xs sm:text-sm font-semibold dark:text-white text-slate-900">
+                                    Tolka svaret i a):
+                                </div>
+                                <div id="d2-meaning-options-a" class="grid grid-cols-1 gap-1.5">
+                                </div>
+                            </div>
+
+                            <!-- COMPACT CONFIRMED SUMMARY BADGE ONCE a)'S TOLKNING IS ANSWERED -->
+                            <div id="d2-interpreted-badge-a" class="hidden dark:bg-emerald-950/60 bg-emerald-50 border border-emerald-500/60 rounded-lg px-2.5 py-1 text-xs dark:text-emerald-200 text-emerald-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 shrink-0"></i>
+                                <span id="d2-interpreted-text-a" class="truncate"></span>
+                            </div>
                         </div>
 
-                        <!-- DELUPPGIFT b) INPUT ROW -->
-                        <div id="d2-row-b" class="space-y-1.5 pt-2 border-t dark:border-slate-800/80 border-slate-200">
+                        <!-- DELUPPGIFT b) INPUT + IMMEDIATE TOLKNING (HIDDEN UNTIL a) IS SOLVED & INTERPRETED) -->
+                        <div id="d2-row-b" class="hidden space-y-1.5 pt-2 border-t dark:border-slate-800/80 border-slate-200">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs sm:text-sm font-semibold dark:text-slate-200 text-slate-800 flex items-center gap-1.5">
                                     <span class="px-1.5 py-0.5 rounded bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 border border-indigo-500/40 text-xs font-bold">b)</span>
@@ -524,14 +543,14 @@
                                     <span>Rätta</span>
                                 </button>
                             </div>
-                        </div>
 
-                        <!-- STEP 2: MULTIPLE-CHOICE INTERPRETATION (HIDDEN UNTIL BOTH a AND b ARE CORRECT) -->
-                        <div id="d2-interpret-box" class="hidden dark:bg-slate-900 bg-slate-100 border-2 border-indigo-500 rounded-xl p-2.5 space-y-1.5">
-                            <div class="text-xs sm:text-sm font-semibold dark:text-white text-slate-900">
-                                Välj rätt tolkning:
-                            </div>
-                            <div id="d2-meaning-options" class="grid grid-cols-1 gap-1.5">
+                            <!-- IMMEDIATE TOLKNING FOR DELUPPGIFT b) -->
+                            <div id="d2-interpret-box-b" class="hidden dark:bg-slate-900 bg-slate-100 border-2 border-indigo-500 rounded-xl p-2.5 space-y-1.5">
+                                <div class="text-xs sm:text-sm font-semibold dark:text-white text-slate-900">
+                                    Tolka svaret i b):
+                                </div>
+                                <div id="d2-meaning-options-b" class="grid grid-cols-1 gap-1.5">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -548,11 +567,11 @@
                             </div>
                         </div>
 
-                        <!-- MILESTONE CHOICE BANNER (8 / 8) -->
+                        <!-- MILESTONE CHOICE BANNER (4 / 4) -->
                         <div id="d2-milestone-banner" class="hidden dark:bg-amber-950/90 bg-amber-100 border-2 border-amber-500 rounded-xl p-3 text-sm dark:text-amber-100 text-amber-950 space-y-2 shadow-md">
                             <div class="font-bold dark:text-amber-400 text-amber-800 text-base flex items-center gap-2">
                                 <i class="fa-solid fa-trophy text-amber-500"></i>
-                                <span>Fas 2 avklarad! (8 / 8)</span>
+                                <span>Fas 2 avklarad! (4 / 4)</span>
                             </div>
                             <p class="font-normal">
                                 Fas 3 (Tolka) är nu upplåst. Där tränar du på att koppla ihop rena textfrågor med startvärde, nollställe och formel.
@@ -1065,9 +1084,6 @@
                     ? `Startavgiften för att hyra surfbrädan är ${formatSvNum(y)} kr.`
                     : `Kostnaden för att hyra surfbrädan i ${x} ${x === 1 ? 'dag' : 'dagar'} är ${formatSvNum(y)} kr.`,
                 meaningGivenY: (x, y) => `För ${formatSvNum(y)} kr kan man hyra surfbrädan i ${x} ${x === 1 ? 'dag' : 'dagar'}.`,
-                combinedMeaning: (xA, yA, xB, yB) => xA === 0
-                    ? `Startavgiften är ${formatSvNum(yA)} kr, och för ${formatSvNum(yB)} kr kan man hyra surfbrädan i ${xB} dagar.`
-                    : `${xA} ${xA === 1 ? 'dag' : 'dagar'} kostar ${formatSvNum(yA)} kr, och för ${formatSvNum(yB)} kr kan man hyra surfbrädan i ${xB} dagar.`,
                 rateMeaning: (k) => `Priset ökar med ${formatSvNum(k)} kr per dag.`,
                 zeroQuestion: null
             },
@@ -1095,9 +1111,6 @@
                     ? `Startavgiften för att hyra kanoten är ${formatSvNum(y)} kr.`
                     : `Kostnaden för att hyra kanoten i ${x} ${x === 1 ? 'timme' : 'timmar'} är ${formatSvNum(y)} kr.`,
                 meaningGivenY: (x, y) => `För ${formatSvNum(y)} kr kan man hyra kanoten i ${x} ${x === 1 ? 'timme' : 'timmar'}.`,
-                combinedMeaning: (xA, yA, xB, yB) => xA === 0
-                    ? `Startavgiften är ${formatSvNum(yA)} kr, och för ${formatSvNum(yB)} kr kan man hyra kanoten i ${xB} timmar.`
-                    : `${xA} ${xA === 1 ? 'timme' : 'timmar'} kostar ${formatSvNum(yA)} kr, och för ${formatSvNum(yB)} kr kan man hyra kanoten i ${xB} timmar.`,
                 rateMeaning: (k) => `Hyran ökar med ${formatSvNum(k)} kr per timme.`,
                 zeroQuestion: null
             },
@@ -1125,9 +1138,6 @@
                     ? `Expeditionsavgiften vid 0 biljetter är ${formatSvNum(y)} kr.`
                     : `Kostnaden för ${x} ${x === 1 ? 'konsertbiljett' : 'konsertbiljetter'} är ${formatSvNum(y)} kr.`,
                 meaningGivenY: (x, y) => `För ${formatSvNum(y)} kr får man ${x} ${x === 1 ? 'konsertbiljett' : 'konsertbiljetter'}.`,
-                combinedMeaning: (xA, yA, xB, yB) => xA === 0
-                    ? `Expeditionsavgiften vid 0 biljetter är ${formatSvNum(yA)} kr, och för ${formatSvNum(yB)} kr får man ${xB} biljetter.`
-                    : `${xA} ${xA === 1 ? 'biljett' : 'biljetter'} kostar ${formatSvNum(yA)} kr, och för ${formatSvNum(yB)} kr får man ${xB} biljetter.`,
                 rateMeaning: (k) => `Varje konsertbiljett kostar ${formatSvNum(k)} kr.`,
                 zeroQuestion: null
             },
@@ -1155,9 +1165,6 @@
                     ? `Starttemperaturen i ugnen när t = 0 är ${formatSvNum(y)} °C.`
                     : `Efter ${t} minuter är temperaturen i ugnen ${formatSvNum(y)} °C.`,
                 meaningGivenY: (t, y) => `Det tar ${t} minuter för ugnen att nå ${formatSvNum(y)} °C.`,
-                combinedMeaning: (tA, yA, tB, yB) => tA === 0
-                    ? `Starttemperaturen är ${formatSvNum(yA)} °C, och efter ${tB} minuter når ugnen ${formatSvNum(yB)} °C.`
-                    : `Efter ${tA} minuter är temperaturen ${formatSvNum(yA)} °C, och den når ${formatSvNum(yB)} °C efter ${tB} minuter.`,
                 rateMeaning: (k) => `Temperaturen stiger med ${formatSvNum(k)} °C per minut.`,
                 zeroQuestion: null
             },
@@ -1185,9 +1192,6 @@
                     ? `Innan laddningen startade (vid t = 0) innehöll batteriet ${formatSvNum(y)} Wh.`
                     : `Efter ${t} minuters laddning innehåller batteriet ${formatSvNum(y)} Wh.`,
                 meaningGivenY: (t, y) => `Det tar ${t} minuters laddning för batteriet att nå ${formatSvNum(y)} Wh.`,
-                combinedMeaning: (tA, yA, tB, yB) => tA === 0
-                    ? `Från början fanns ${formatSvNum(yA)} Wh i batteriet, och det når ${formatSvNum(yB)} Wh efter ${tB} minuter.`
-                    : `Efter ${tA} minuter har batteriet ${formatSvNum(yA)} Wh, och det når ${formatSvNum(yB)} Wh efter ${tB} minuter.`,
                 rateMeaning: (k) => `Batteriet laddas med ${formatSvNum(k)} Wh per minut.`,
                 zeroQuestion: null
             },
@@ -1221,9 +1225,6 @@
                 meaningGivenY: (t, y) => y === 0
                     ? `Det tar ${t} minuter tills vattentanken är helt tom.`
                     : `Efter ${t} minuter återstår ${formatSvNum(y)} liter vatten i tanken.`,
-                combinedMeaning: (tA, yA, tB, yB) => tA === 0
-                    ? `Från början fanns ${formatSvNum(yA)} liter i tanken, och ${yB === 0 ? `tanken är tom efter ${tB} minuter` : `efter ${tB} minuter återstår ${formatSvNum(yB)} liter`}.`
-                    : `Efter ${tA} minuter återstår ${formatSvNum(yA)} liter, och ${yB === 0 ? `efter ${tB} minuter är tanken helt tom` : `efter ${tB} minuter återstår ${formatSvNum(yB)} liter`}.`,
                 rateMeaning: (k) => `Det rinner ut ${formatSvNum(Math.abs(k))} liter vatten per minut.`,
                 zeroQuestion: 'Du vill ta reda på när tanken är helt tom. Vilken ekvation ska du lösa?',
                 zeroDoneMeaning: (t) => `Efter ${t} minuter är vattentanken helt tom.`
@@ -1256,9 +1257,6 @@
                 meaningGivenY: (t, y) => y === 0
                     ? `Batteriet räcker i ${t} timmar innan det är helt urladdat.`
                     : `Efter ${t} timmar har batteriet sjunkit till ${formatSvNum(y)} procent.`,
-                combinedMeaning: (tA, yA, tB, yB) => tA === 0
-                    ? `Från början är batteriet ${formatSvNum(yA)} procent, och efter ${tB} timmar är nivån ${formatSvNum(yB)} procent.`
-                    : `Efter ${tA} timmar återstår ${formatSvNum(yA)} procent, och efter ${tB} timmar är batterinivån ${formatSvNum(yB)} procent.`,
                 rateMeaning: (k) => `Batterinivån minskar med ${formatSvNum(Math.abs(k))} procentenheter per timme.`,
                 zeroQuestion: 'Du vill ta reda på när batteriet är helt urladdat. Vilken ekvation ska du lösa?',
                 zeroDoneMeaning: (t) => `Batteriet räcker i ${t} timmar innan det är helt slut.`
@@ -1291,9 +1289,6 @@
                 meaningGivenY: (x, y) => y === 0
                     ? `Presentkortet räcker till sammanlagt ${x} luncher.`
                     : `När ${x} luncher har köpts återstår ${formatSvNum(y)} kr på presentkortet.`,
-                combinedMeaning: (xA, yA, xB, yB) => xA === 0
-                    ? `Kortet startar med ${formatSvNum(yA)} kr, och när ${xB} luncher köpts återstår ${formatSvNum(yB)} kr.`
-                    : `Efter ${xA} luncher återstår ${formatSvNum(yA)} kr, och när ${xB} luncher köpts återstår ${formatSvNum(yB)} kr.`,
                 rateMeaning: (k) => `Varje lunch kostar ${formatSvNum(Math.abs(k))} kr.`,
                 zeroQuestion: 'Du vill ta reda på hur många luncher hela presentkortet räcker till. Vilken ekvation ska du lösa?',
                 zeroDoneMeaning: (x) => `Hela presentkortet räcker till ${x} luncher.`
@@ -1326,9 +1321,6 @@
                 meaningGivenY: (x, y) => y === 0
                     ? `Reskassan på busskortet räcker till ${x} resor.`
                     : `När ${x} resor har gjorts återstår ${formatSvNum(y)} kr på busskortet.`,
-                combinedMeaning: (xA, yA, xB, yB) => xA === 0
-                    ? `Busskortet startar med ${formatSvNum(yA)} kr, och efter ${xB} resor återstår ${formatSvNum(yB)} kr.`
-                    : `Efter ${xA} resor återstår ${formatSvNum(yA)} kr, och efter ${xB} resor återstår ${formatSvNum(yB)} kr.`,
                 rateMeaning: (k) => `Varje resa kostar ${formatSvNum(Math.abs(k))} kr.`,
                 zeroQuestion: 'Du vill ta reda på hur många resor busskortet räcker till. Vilken ekvation ska du lösa?',
                 zeroDoneMeaning: (x) => `Reskassan räcker till ${x} resor.`
@@ -1361,9 +1353,6 @@
                 meaningGivenY: (t, y) => y === 0
                     ? `Bränslet i behållaren räcker i ${t} timmar.`
                     : `Efter ${t} timmars drift återstår ${formatSvNum(y)} kg bränsle i behållaren.`,
-                combinedMeaning: (tA, yA, tB, yB) => tA === 0
-                    ? `Från början fanns ${formatSvNum(yA)} kg bränsle, och efter ${tB} timmar återstår ${formatSvNum(yB)} kg.`
-                    : `Efter ${tA} timmar återstår ${formatSvNum(yA)} kg bränsle, och efter ${tB} timmar återstår ${formatSvNum(yB)} kg.`,
                 rateMeaning: (k) => `Förbrukningen är ${formatSvNum(Math.abs(k))} kg bränsle per timme.`,
                 zeroQuestion: 'Du vill ta reda på när behållaren är helt tom. Vilken ekvation ska du lösa?',
                 zeroDoneMeaning: (t) => `Bränslet räcker i ${t} timmar innan behållaren är helt tom.`
@@ -1390,11 +1379,22 @@
                 hintA: (k, m) => `Startavgiften är ${formatSvNum(m)} kr och kostnaden ökar med ${formatSvNum(k)} kr för varje timme t: K(t) = ${formatSvNum(k)}t + ${formatSvNum(m)}.`,
                 askForYText: (t) => `Använd din funktion för att beräkna hur mycket ett arbete som tar ${t} timmar kostar.`,
                 askForXText: (y) => `Använd din funktion för att bestämma hur många timmar arbetet tog om den totala kostnaden blev ${formatSvNum(y)} kr.`,
-                meaningsWithApply: (k, m, xB, yB) => [
-                    { text: `Startavgiften är ${formatSvNum(m)} kr, priset ökar med ${formatSvNum(k)} kr/timme och ${xB} timmar kostar ${formatSvNum(yB)} kr.`, isCorrect: true },
-                    { text: `Startavgiften är ${formatSvNum(k)} kr, priset ökar med ${formatSvNum(m)} kr/timme och ${formatSvNum(yB)} timmar kostar ${xB} kr.`, isCorrect: false },
-                    { text: `Efter ${formatSvNum(m)} timmar är kostnaden ${formatSvNum(k)} kr, och ${xB} timmar kostar ${formatSvNum(yB)} kr.`, isCorrect: false }
-                ]
+                meaningsFormula: (k, m) => [
+                    { text: `Framkörningsavgiften (startvärdet) är ${formatSvNum(m)} kr och kostnaden ökar med ${formatSvNum(k)} kr per timme.`, isCorrect: true },
+                    { text: `Framkörningsavgiften är ${formatSvNum(k)} kr och kostnaden ökar med ${formatSvNum(m)} kr per timme.`, isCorrect: false },
+                    { text: `Efter ${formatSvNum(m)} timmar är den totala kostnaden ${formatSvNum(k)} kr.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `Ett arbete som tar ${xB} timmar kostar ${formatSvNum(yB)} kr.`, isCorrect: true },
+                        { text: `Ett arbete som tar ${formatSvNum(yB)} timmar kostar ${xB} kr.`, isCorrect: false },
+                        { text: `Startavgiften är ${formatSvNum(yB)} kr och timpriset är ${xB} kr.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `När den totala kostnaden blev ${formatSvNum(yB)} kr tog arbetet ${xB} timmar.`, isCorrect: true },
+                        { text: `När arbetet tog ${formatSvNum(yB)} timmar blev kostnaden ${xB} kr.`, isCorrect: false },
+                        { text: `Timpriset är ${xB} kr och startavgiften är ${formatSvNum(yB)} kr.`, isCorrect: false }
+                    ]
             },
             {
                 id: 'wf_gym',
@@ -1413,11 +1413,22 @@
                 hintA: (k, m) => `Engångsavgiften ${formatSvNum(m)} kr betalas en gång och ${formatSvNum(k)} kr läggs till för varje månad x: K(x) = ${formatSvNum(k)}x + ${formatSvNum(m)}.`,
                 askForYText: (x) => `Använd din funktion för att beräkna vad medlemskapet kostar sammanlagt efter ${x} månader.`,
                 askForXText: (y) => `Använd din funktion för att ta reda på hur många månader man har tränat om totala kostnaden är ${formatSvNum(y)} kr.`,
-                meaningsWithApply: (k, m, xB, yB) => [
-                    { text: `Engångsavgiften är ${formatSvNum(m)} kr, kostnaden ökar med ${formatSvNum(k)} kr/månad och ${xB} månader kostar ${formatSvNum(yB)} kr.`, isCorrect: true },
-                    { text: `Engångsavgiften är ${formatSvNum(k)} kr, kostnaden ökar med ${formatSvNum(m)} kr/månad och ${xB} månader kostar ${formatSvNum(yB)} kr.`, isCorrect: false },
-                    { text: `Efter ${formatSvNum(yB)} månader är den totala kostnaden ${xB} kr.`, isCorrect: false }
-                ]
+                meaningsFormula: (k, m) => [
+                    { text: `Engångsavgiften är ${formatSvNum(m)} kr och kostnaden ökar med ${formatSvNum(k)} kr per månad.`, isCorrect: true },
+                    { text: `Engångsavgiften är ${formatSvNum(k)} kr och kostnaden ökar med ${formatSvNum(m)} kr per månad.`, isCorrect: false },
+                    { text: `Efter ${formatSvNum(m)} månader är den totala kostnaden ${formatSvNum(k)} kr.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `Efter ${xB} månader kostar medlemskapet sammanlagt ${formatSvNum(yB)} kr.`, isCorrect: true },
+                        { text: `Efter ${formatSvNum(yB)} månader kostar medlemskapet ${xB} kr.`, isCorrect: false },
+                        { text: `Engångsavgiften är ${formatSvNum(yB)} kr och månadsavgiften är ${xB} kr.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `När totala kostnaden är ${formatSvNum(yB)} kr har man tränat i ${xB} månader.`, isCorrect: true },
+                        { text: `När man tränat i ${formatSvNum(yB)} månader är kostnaden ${xB} kr.`, isCorrect: false },
+                        { text: `Månadsavgiften är ${xB} kr och engångsavgiften är ${formatSvNum(yB)} kr.`, isCorrect: false }
+                    ]
             },
             {
                 id: 'wf_taxi',
@@ -1436,11 +1447,22 @@
                 hintA: (k, m) => `Startavgiften är ${formatSvNum(m)} kr och resan kostar ${formatSvNum(k)} kr för varje kilometer x: K(x) = ${formatSvNum(k)}x + ${formatSvNum(m)}.`,
                 askForYText: (x) => `Använd din funktion för att beräkna vad en taxiresa på ${x} kilometer kostar.`,
                 askForXText: (y) => `Använd din funktion för att beräkna hur många kilometer man åkt om resan kostade ${formatSvNum(y)} kr.`,
-                meaningsWithApply: (k, m, xB, yB) => [
-                    { text: `Startavgiften är ${formatSvNum(m)} kr, priset ökar med ${formatSvNum(k)} kr/km och ${xB} km kostar ${formatSvNum(yB)} kr.`, isCorrect: true },
-                    { text: `Startavgiften är ${formatSvNum(k)} kr, priset ökar med ${formatSvNum(m)} kr/km och ${xB} km kostar ${formatSvNum(yB)} kr.`, isCorrect: false },
-                    { text: `För ${xB} kr kan man åka ${formatSvNum(yB)} kilometer.`, isCorrect: false }
-                ]
+                meaningsFormula: (k, m) => [
+                    { text: `Startavgiften är ${formatSvNum(m)} kr och priset ökar med ${formatSvNum(k)} kr per kilometer.`, isCorrect: true },
+                    { text: `Startavgiften är ${formatSvNum(k)} kr och priset ökar med ${formatSvNum(m)} kr per kilometer.`, isCorrect: false },
+                    { text: `En resa på ${formatSvNum(m)} kilometer kostar ${formatSvNum(k)} kr.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `En taxiresa på ${xB} kilometer kostar ${formatSvNum(yB)} kr.`, isCorrect: true },
+                        { text: `En taxiresa på ${formatSvNum(yB)} kilometer kostar ${xB} kr.`, isCorrect: false },
+                        { text: `Startavgiften är ${formatSvNum(yB)} kr och kilometerpriset är ${xB} kr.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `Om resan kostade ${formatSvNum(yB)} kr har man åkt ${xB} kilometer.`, isCorrect: true },
+                        { text: `Om man åkt ${formatSvNum(yB)} kilometer kostade resan ${xB} kr.`, isCorrect: false },
+                        { text: `Kilometerpriset är ${xB} kr och startavgiften är ${formatSvNum(yB)} kr.`, isCorrect: false }
+                    ]
             },
 
             // Type 2: Decreasing linear (k < 0, m > 0)
@@ -1461,11 +1483,22 @@
                 hintA: (k, m) => `Startvolymen är ${formatSvNum(m)} liter och minskar med ${formatSvNum(Math.abs(k))} liter per minut t: V(t) = ${formatSvNum(m)} ${MINUS} ${formatSvNum(Math.abs(k))}t.`,
                 askForYText: (t) => `Använd din funktion för att beräkna hur många liter vatten som finns kvar efter ${t} minuter.`,
                 askForXText: (y) => `Använd din funktion för att bestämma efter hur många minuter det finns ${formatSvNum(y)} liter vatten kvar.`,
-                meaningsWithApply: (k, m, xB, yB) => [
-                    { text: `Tanken startar med ${formatSvNum(m)} liter, minskar med ${formatSvNum(Math.abs(k))} liter/min och efter ${xB} min återstår ${formatSvNum(yB)} liter.`, isCorrect: true },
-                    { text: `Tanken fylls på med ${formatSvNum(Math.abs(k))} liter/min från ${formatSvNum(m)} liter och rymmer ${formatSvNum(yB)} liter efter ${xB} min.`, isCorrect: false },
-                    { text: `Efter ${formatSvNum(yB)} minuter finns det ${xB} liter vatten kvar i tanken.`, isCorrect: false }
-                ]
+                meaningsFormula: (k, m) => [
+                    { text: `Tanken innehåller ${formatSvNum(m)} liter från början och minskar med ${formatSvNum(Math.abs(k))} liter per minut.`, isCorrect: true },
+                    { text: `Tanken fylls på med ${formatSvNum(Math.abs(k))} liter per minut från startvolymen ${formatSvNum(m)} liter.`, isCorrect: false },
+                    { text: `Efter ${formatSvNum(m)} minuter återstår ${formatSvNum(Math.abs(k))} liter vatten i tanken.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `Efter ${xB} minuter finns det ${formatSvNum(yB)} liter vatten kvar i tanken.`, isCorrect: true },
+                        { text: `Efter ${formatSvNum(yB)} minuter finns det ${xB} liter vatten kvar i tanken.`, isCorrect: false },
+                        { text: `Startvolymen är ${formatSvNum(yB)} liter och det rinner ut ${xB} liter per minut.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `Efter ${xB} minuter återstår det ${formatSvNum(yB)} liter vatten i tanken.`, isCorrect: true },
+                        { text: `Efter ${formatSvNum(yB)} minuter återstår det ${xB} liter vatten i tanken.`, isCorrect: false },
+                        { text: `Det rinner ut ${xB} liter per minut från ${formatSvNum(yB)} liter.`, isCorrect: false }
+                    ]
             },
             {
                 id: 'wf_presentkort',
@@ -1484,11 +1517,22 @@
                 hintA: (k, m) => `Startsaldot är ${formatSvNum(m)} kr och minskar med ${formatSvNum(Math.abs(k))} kr för varje lunch x: S(x) = ${formatSvNum(m)} ${MINUS} ${formatSvNum(Math.abs(k))}x.`,
                 askForYText: (x) => `Använd din funktion för att beräkna hur mycket pengar som återstår på kortet efter ${x} köpta luncher.`,
                 askForXText: (y) => `Använd din funktion för att ta reda på hur många luncher som har köpts när saldot är ${formatSvNum(y)} kr.`,
-                meaningsWithApply: (k, m, xB, yB) => [
-                    { text: `Kortet startar på ${formatSvNum(m)} kr, minskar med ${formatSvNum(Math.abs(k))} kr/lunch och efter ${xB} luncher återstår ${formatSvNum(yB)} kr.`, isCorrect: true },
-                    { text: `Varje lunch kostar ${formatSvNum(m)} kr och efter ${xB} luncher återstår ${formatSvNum(yB)} kr.`, isCorrect: false },
-                    { text: `Efter ${formatSvNum(yB)} luncher finns det ${xB} kr kvar på kortet.`, isCorrect: false }
-                ]
+                meaningsFormula: (k, m) => [
+                    { text: `Presentkortet startar med ${formatSvNum(m)} kr och saldot minskar med ${formatSvNum(Math.abs(k))} kr per lunch.`, isCorrect: true },
+                    { text: `Varje lunch kostar ${formatSvNum(m)} kr och kortet är laddat med ${formatSvNum(Math.abs(k))} kr.`, isCorrect: false },
+                    { text: `Efter ${formatSvNum(m)} luncher återstår ${formatSvNum(Math.abs(k))} kr på presentkortet.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `Efter ${xB} köpta luncher återstår det ${formatSvNum(yB)} kr på presentkortet.`, isCorrect: true },
+                        { text: `Efter ${formatSvNum(yB)} köpta luncher återstår det ${xB} kr på presentkortet.`, isCorrect: false },
+                        { text: `Varje lunch kostar ${xB} kr och startsaldot var ${formatSvNum(yB)} kr.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `När saldot är ${formatSvNum(yB)} kr har ${xB} luncher köpts.`, isCorrect: true },
+                        { text: `När ${formatSvNum(yB)} luncher har köpts är saldot ${xB} kr.`, isCorrect: false },
+                        { text: `Varje lunch kostar ${xB} kr och kortet startade på ${formatSvNum(yB)} kr.`, isCorrect: false }
+                    ]
             },
             {
                 id: 'wf_bransle',
@@ -1507,11 +1551,22 @@
                 hintA: (k, m) => `Startmängden är ${formatSvNum(m)} kg och minskar med ${formatSvNum(Math.abs(k))} kg för varje timme t: M(t) = ${formatSvNum(m)} ${MINUS} ${formatSvNum(Math.abs(k))}t.`,
                 askForYText: (t) => `Använd din funktion för att beräkna hur många kg bränsle som finns kvar efter ${t} timmars drift.`,
                 askForXText: (y) => `Använd din funktion för att bestämma efter hur många timmar det återstår ${formatSvNum(y)} kg bränsle.`,
-                meaningsWithApply: (k, m, xB, yB) => [
-                    { text: `Tanken startar med ${formatSvNum(m)} kg, minskar med ${formatSvNum(Math.abs(k))} kg/timme och efter ${xB} timmar återstår ${formatSvNum(yB)} kg.`, isCorrect: true },
-                    { text: `Tanken fylls på med ${formatSvNum(Math.abs(k))} kg/timme och innehåller ${formatSvNum(yB)} kg efter ${xB} timmar.`, isCorrect: false },
-                    { text: `Efter ${formatSvNum(yB)} timmar återstår ${xB} kg bränsle.`, isCorrect: false }
-                ]
+                meaningsFormula: (k, m) => [
+                    { text: `Tanken startar med ${formatSvNum(m)} kg bränsle och minskar med ${formatSvNum(Math.abs(k))} kg per timme.`, isCorrect: true },
+                    { text: `Tanken fylls på med ${formatSvNum(Math.abs(k))} kg per timme från startmängden ${formatSvNum(m)} kg.`, isCorrect: false },
+                    { text: `Efter ${formatSvNum(m)} timmars drift återstår ${formatSvNum(Math.abs(k))} kg bränsle.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `Efter ${xB} timmars drift finns det ${formatSvNum(yB)} kg bränsle kvar i tanken.`, isCorrect: true },
+                        { text: `Efter ${formatSvNum(yB)} timmars drift finns det ${xB} kg bränsle kvar i tanken.`, isCorrect: false },
+                        { text: `Startmängden är ${formatSvNum(yB)} kg och förbrukningen är ${xB} kg per timme.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `Efter ${xB} timmars drift återstår det ${formatSvNum(yB)} kg bränsle i tanken.`, isCorrect: true },
+                        { text: `Efter ${formatSvNum(yB)} timmars drift återstår det ${xB} kg bränsle i tanken.`, isCorrect: false },
+                        { text: `Förbrukningen är ${xB} kg per timme från ${formatSvNum(yB)} kg.`, isCorrect: false }
+                    ]
             },
 
             // Type 3: Proportional (k > 0, m = 0)
@@ -1532,11 +1587,22 @@
                 hintA: (k) => `Det finns inget fast startvärde (m = 0), utan energiåtgången är ${formatSvNum(k)} kWh multiplicerat med antalet mil x: E(x) = ${formatSvNum(k)}x.`,
                 askForYText: (x) => `Använd din funktion för att beräkna hur många kWh energi bilen förbrukar på ${x} mil.`,
                 askForXText: (y) => `Använd din funktion för att beräkna hur många mil bilen har kört när den har förbrukat ${formatSvNum(y)} kWh.`,
-                meaningsWithApply: (k, _m, xB, yB) => [
-                    { text: `Energiåtgången startar på 0 kWh, ökar med ${formatSvNum(k)} kWh/mil och efter ${xB} mil har bilen förbrukat ${formatSvNum(yB)} kWh.`, isCorrect: true },
-                    { text: `Bilen har en startförbrukning på ${formatSvNum(k)} kWh och efter ${formatSvNum(yB)} mil har den förbrukat ${xB} kWh.`, isCorrect: false },
-                    { text: `Efter ${formatSvNum(k)} mil har bilen förbrukat ${formatSvNum(yB)} kWh.`, isCorrect: false }
-                ]
+                meaningsFormula: (k) => [
+                    { text: `Energiåtgången startar på 0 kWh (proportionell modell) och ökar med ${formatSvNum(k)} kWh per mil.`, isCorrect: true },
+                    { text: `Bilen har en fast startförbrukning på ${formatSvNum(k)} kWh innan körningen börjar.`, isCorrect: false },
+                    { text: `Efter ${formatSvNum(k)} mil har bilen förbrukat 1 kWh.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `På ${xB} mil förbrukar elbilen ${formatSvNum(yB)} kWh energi.`, isCorrect: true },
+                        { text: `På ${formatSvNum(yB)} mil förbrukar elbilen ${xB} kWh energi.`, isCorrect: false },
+                        { text: `Startförbrukningen är ${formatSvNum(yB)} kWh och förbrukningen per mil är ${xB} kWh.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `När bilen har förbrukat ${formatSvNum(yB)} kWh har den kört ${xB} mil.`, isCorrect: true },
+                        { text: `När bilen har kört ${formatSvNum(yB)} mil har den förbrukat ${xB} kWh.`, isCorrect: false },
+                        { text: `Förbrukningen per mil är ${xB} kWh och totala energiåtgången är ${formatSvNum(yB)} kWh.`, isCorrect: false }
+                    ]
             },
             {
                 id: 'wf_lon',
@@ -1555,11 +1621,22 @@
                 hintA: (k) => `Utan fast grundersättning (m = 0) blir lönen timlönen ${formatSvNum(k)} kr multiplicerad med antalet timmar t: L(t) = ${formatSvNum(k)}t.`,
                 askForYText: (t) => `Använd din funktion för att beräkna vad lönen blir efter ${t} arbetade timmar.`,
                 askForXText: (y) => `Använd din funktion för att bestämma hur många timmar man har arbetat om lönen blir ${formatSvNum(y)} kr.`,
-                meaningsWithApply: (k, _m, xB, yB) => [
-                    { text: `Lönen startar på 0 kr, ökar med ${formatSvNum(k)} kr/timme och ${xB} timmar ger ${formatSvNum(yB)} kr.`, isCorrect: true },
-                    { text: `Man får ${formatSvNum(k)} kr i startbonus och efter ${formatSvNum(yB)} timmar är lönen ${xB} kr.`, isCorrect: false },
-                    { text: `Efter ${formatSvNum(k)} timmar är lönen ${formatSvNum(yB)} kr.`, isCorrect: false }
-                ]
+                meaningsFormula: (k) => [
+                    { text: `Lönen startar på 0 kr (ingen grundersättning) och ökar med ${formatSvNum(k)} kr per timme.`, isCorrect: true },
+                    { text: `Man får ${formatSvNum(k)} kr i fast startbonus när arbetet börjar.`, isCorrect: false },
+                    { text: `Efter ${formatSvNum(k)} timmar är den totala lönen 1 kr.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `Efter ${xB} arbetade timmar blir lönen ${formatSvNum(yB)} kr.`, isCorrect: true },
+                        { text: `Efter ${formatSvNum(yB)} arbetade timmar blir lönen ${xB} kr.`, isCorrect: false },
+                        { text: `Grundersättningen är ${formatSvNum(yB)} kr och timlönen är ${xB} kr.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `Om lönen blir ${formatSvNum(yB)} kr har man arbetat i ${xB} timmar.`, isCorrect: true },
+                        { text: `Om man arbetat i ${formatSvNum(yB)} timmar blir lönen ${xB} kr.`, isCorrect: false },
+                        { text: `Timlönen är ${xB} kr och grundersättningen är ${formatSvNum(yB)} kr.`, isCorrect: false }
+                    ]
             },
             {
                 id: 'wf_hastighet',
@@ -1578,11 +1655,22 @@
                 hintA: (k) => `Sträckan vid t = 0 är 0 km (m = 0) och ökar med ${formatSvNum(k)} km för varje timme t: s(t) = ${formatSvNum(k)}t.`,
                 askForYText: (t) => `Använd din funktion för att beräkna hur många kilometer bilen kör på ${t} timmar.`,
                 askForXText: (y) => `Använd din funktion för att beräkna hur många timmar det tar att köra ${formatSvNum(y)} kilometer.`,
-                meaningsWithApply: (k, _m, xB, yB) => [
-                    { text: `Sträckan startar på 0 km, ökar med ${formatSvNum(k)} km/timme och på ${xB} timmar kör bilen ${formatSvNum(yB)} km.`, isCorrect: true },
-                    { text: `Bilen har redan kört ${formatSvNum(k)} km vid start och kör ${xB} km på ${formatSvNum(yB)} timmar.`, isCorrect: false },
-                    { text: `Det tar ${formatSvNum(k)} timmar att köra ${formatSvNum(yB)} km.`, isCorrect: false }
-                ]
+                meaningsFormula: (k) => [
+                    { text: `Sträckan startar på 0 km vid t = 0 och ökar med ${formatSvNum(k)} km per timme.`, isCorrect: true },
+                    { text: `Bilen har redan kört ${formatSvNum(k)} km vid startögonblicket.`, isCorrect: false },
+                    { text: `Efter ${formatSvNum(k)} timmar har bilen kört 1 kilometer.`, isCorrect: false }
+                ],
+                meaningsApply: (bKind, xB, yB) => bKind === 'givenX'
+                    ? [
+                        { text: `På ${xB} timmar kör bilen ${formatSvNum(yB)} kilometer.`, isCorrect: true },
+                        { text: `På ${formatSvNum(yB)} timmar kör bilen ${xB} kilometer.`, isCorrect: false },
+                        { text: `Startsträckan är ${formatSvNum(yB)} km och hastigheten är ${xB} km/h.`, isCorrect: false }
+                    ]
+                    : [
+                        { text: `Det tar ${xB} timmar för bilen att köra ${formatSvNum(yB)} kilometer.`, isCorrect: true },
+                        { text: `Det tar ${formatSvNum(yB)} timmar för bilen att köra ${xB} kilometer.`, isCorrect: false },
+                        { text: `Hastigheten är ${xB} km/h och startsträckan är ${formatSvNum(yB)} km.`, isCorrect: false }
+                    ]
             }
         ];
 
@@ -1724,12 +1812,14 @@
         let f0RecentDirs = [];
         let f0LastScenarioId = null;
 
-        // Fas 2 State (8/8: Q1–5 Two-part Symbolic Bridge a & b, Q6–8 Write Function a + Pure Text Apply b)
+        // Fas 2 State (4/4: Q1–2 Symbolic Bridge a & b, Q3–4 Write Function a + Pure Text Apply b, with immediate tolkning per deluppgift)
         let d2Current = null;
         let d2Score = 0;
-        let d2Target = 8;
+        let d2Target = 4;
         let d2SolvedA = false;
+        let d2InterpretedA = false;
         let d2SolvedB = false;
+        let d2InterpretedB = false;
         let d2QuestionCompleted = false;
         let d2MilestoneShown = false;
         let d2WrongCountA = 0;
@@ -2159,14 +2249,20 @@
                 return;
             }
 
-            // Fas 2 (Direkt) Enter-to-next when question completed (plus 1/2/3 during interpretation)
+            // Fas 2 (Direkt) Enter-to-next when question completed (plus 1/2/3 during interpretation of a or b)
             if (activeTab === 2) {
                 const milestoneVisible = !document.getElementById('d2-milestone-banner').classList.contains('hidden');
                 if (milestoneVisible) return;
 
-                if (d2Current && d2SolvedA && d2SolvedB && !d2QuestionCompleted && ['1', '2', '3'].includes(e.key)) {
+                if (d2Current && d2SolvedA && !d2InterpretedA && ['1', '2', '3'].includes(e.key)) {
                     e.preventDefault();
-                    answerD2Interpretation(parseInt(e.key, 10) - 1);
+                    answerD2InterpretationA(parseInt(e.key, 10) - 1);
+                    return;
+                }
+
+                if (d2Current && d2SolvedB && !d2InterpretedB && !d2QuestionCompleted && ['1', '2', '3'].includes(e.key)) {
+                    e.preventDefault();
+                    answerD2InterpretationB(parseInt(e.key, 10) - 1);
                     return;
                 }
 
@@ -2291,7 +2387,7 @@
                     if (!d2Current) generateNextDirectWorksheet();
                     if (!d2SolvedA) {
                         document.getElementById('d2-input-a').focus();
-                    } else if (!d2SolvedB) {
+                    } else if (d2InterpretedA && !d2SolvedB) {
                         document.getElementById('d2-input-b').focus();
                     }
                 }
@@ -2620,9 +2716,9 @@
             nextFas0Question();
         }
 
-        /* ---------------- TAB 2: FAS 2 — 2. Direkt (8 QUESTIONS: Q1-5 SYMBOLIC BRIDGE a+b, Q6-8 WRITE FN a + APPLY b) ---------------- */
+        /* ---------------- TAB 2: FAS 2 — 2. Direkt (4 QUESTIONS: Q1-2 SYMBOLIC BRIDGE a+b, Q3-4 WRITE FN a + APPLY b, EACH WITH IMMEDIATE TOLKNING) ---------------- */
         function generateSymbolicBridgeProblem() {
-            const direction = drawNextBalancedType(d2DirQueue, d2RecentDirs, 'inc', 'dec', 3);
+            const direction = drawNextBalancedType(d2DirQueue, d2RecentDirs, 'inc', 'dec', 2);
             const inst = createRandomLinearInstance(d2LastScenarioId, true, direction);
             d2LastScenarioId = inst.tpl.id;
 
@@ -2655,19 +2751,36 @@
             const hintStrA = `a) Sätt in ${v} = ${xA} i formeln och skriv svaret som ${fn}(${xA}) = ...`;
             const hintStrB = `b) Ställ upp ekvationen ${tpl.exprStr(k, m)} = ${formatSvNum(yB)} och lös ut ${v} = ...`;
 
-            const meaningOptions = shuffleOptions([
+            const meaningOptionsA = shuffleOptions([
                 {
-                    text: tpl.combinedMeaning(xA, yA, xB, yB),
+                    text: tpl.meaningGivenX(xA, yA),
                     isCorrect: true
                 },
                 {
                     text: xA === 0
-                        ? `Förändringen är ${formatSvNum(yA)} ${tpl.yDisplayUnit}/${tpl.unitSing}, och efter ${formatSvNum(yB)} ${tpl.unitPlur} är värdet ${xB} ${tpl.yDisplayUnit}.`
-                        : `Vid ${formatSvNum(yA)} ${tpl.unitPlur} är värdet ${xA} ${tpl.yDisplayUnit}, och efter ${formatSvNum(yB)} ${tpl.unitPlur} är värdet ${xB} ${tpl.yDisplayUnit}.`,
+                        ? `Värdet förändras med ${formatSvNum(yA)} ${tpl.yDisplayUnit} per ${tpl.unitSing}.`
+                        : `Vid ${formatSvNum(yA)} ${tpl.unitPlur} är värdet ${xA} ${tpl.yDisplayUnit}.`,
                     isCorrect: false
                 },
                 {
-                    text: `Startvärdet är ${formatSvNum(yA)} ${tpl.yDisplayUnit}, och förändringen per ${tpl.unitSing} är ${xB} ${tpl.yDisplayUnit}.`,
+                    text: xA === 0
+                        ? `Efter ${formatSvNum(yA)} ${tpl.unitPlur} är värdet 0 ${tpl.yDisplayUnit}.`
+                        : `Startvärdet när ${v} = 0 är ${formatSvNum(yA)} ${tpl.yDisplayUnit}.`,
+                    isCorrect: false
+                }
+            ]);
+
+            const meaningOptionsB = shuffleOptions([
+                {
+                    text: tpl.meaningGivenY(xB, yB),
+                    isCorrect: true
+                },
+                {
+                    text: `Vid ${formatSvNum(yB)} ${tpl.unitPlur} är värdet ${xB} ${tpl.yDisplayUnit}.`,
+                    isCorrect: false
+                },
+                {
+                    text: `Förändringen per ${tpl.unitSing} är ${xB} ${tpl.yDisplayUnit} och startvärdet är ${formatSvNum(yB)} ${tpl.yDisplayUnit}.`,
                     isCorrect: false
                 }
             ]);
@@ -2690,7 +2803,8 @@
                 ansStrB,
                 hintStrA,
                 hintStrB,
-                meaningOptions,
+                meaningOptionsA,
+                meaningOptionsB,
                 validationA: {
                     requireEquals: true,
                     expectedLhsList: [`${fnLower}(${xA})`],
@@ -2774,16 +2888,17 @@
                 ansStrB,
                 hintStrA: `a) ${tpl.hintA(k, m)}`,
                 hintStrB,
-                meaningOptions: shuffleOptions(tpl.meaningsWithApply(k, m, xB, yB)),
+                meaningOptionsA: shuffleOptions(tpl.meaningsFormula(k, m)),
+                meaningOptionsB: shuffleOptions(tpl.meaningsApply(bKind, xB, yB)),
                 validationB
             };
         }
 
         function generateDirectProblem() {
-            // Questions 1-5 (d2Score < 5): Symbolic Bridge (a & b on given function)
-            // Questions 6-8 (5 <= d2Score < 8): Write Function (a) + Pure Text Apply (b)
-            // Beyond 8: 50/50 mix
-            const shouldWriteAndApply = (d2Score >= 5 && d2Score < 8) || (d2Score >= 8 && Math.random() < 0.5);
+            // Questions 1-2 (d2Score < 2): Symbolic Bridge (a & b on given function)
+            // Questions 3-4 (2 <= d2Score < 4): Write Function (a) + Pure Text Apply (b)
+            // Beyond 4: 50/50 mix
+            const shouldWriteAndApply = (d2Score >= 2 && d2Score < 4) || (d2Score >= 4 && Math.random() < 0.5);
             return shouldWriteAndApply ? generateWriteAndApplyProblem() : generateSymbolicBridgeProblem();
         }
 
@@ -2791,7 +2906,9 @@
             d2Current = generateDirectProblem();
 
             d2SolvedA = false;
+            d2InterpretedA = false;
             d2SolvedB = false;
+            d2InterpretedB = false;
             d2QuestionCompleted = false;
             d2WrongCountA = 0;
             d2WrongCountB = 0;
@@ -2803,8 +2920,15 @@
             document.getElementById('d2-hint-box').classList.add('hidden');
             document.getElementById('d2-hint-btn').classList.remove('hidden');
 
-            document.getElementById('d2-interpret-prompt').classList.add('hidden');
-            document.getElementById('d2-interpret-box').classList.add('hidden');
+            // Keep b) and all interpretation boxes hidden until a) is solved and interpreted
+            document.getElementById('d2-interpret-prompt-a').classList.add('hidden');
+            document.getElementById('d2-interpret-box-a').classList.add('hidden');
+            document.getElementById('d2-interpreted-badge-a').classList.add('hidden');
+
+            document.getElementById('d2-prompt-b-wrap').classList.add('hidden');
+            document.getElementById('d2-interpret-prompt-b').classList.add('hidden');
+            document.getElementById('d2-row-b').classList.add('hidden');
+            document.getElementById('d2-interpret-box-b').classList.add('hidden');
 
             document.getElementById('d2-feedback-banner').classList.add('hidden');
             document.getElementById('d2-milestone-banner').classList.add('hidden');
@@ -2816,8 +2940,6 @@
             const aVarBtn = document.getElementById('d2-a-var-btn');
             const bFnBtn = document.getElementById('d2-b-fn-btn');
             const bVarBtn = document.getElementById('d2-b-var-btn');
-            const promptBWrap = document.getElementById('d2-prompt-b-wrap');
-            const rowB = document.getElementById('d2-row-b');
 
             if (d2Current.taskMode === 'writeAndApply') {
                 const fSig = `${fn}(${v})`;
@@ -2825,29 +2947,22 @@
                 aFnBtn.innerText = `${fSig} =`;
                 aVarBtn.classList.add('hidden');
 
-                // Hide deluppgift b) until the student has written a verified function in a)
-                promptBWrap.classList.add('hidden');
-                rowB.classList.add('hidden');
-
                 document.getElementById('d2-label-b').innerText = `Svara med funktionsnotering:`;
                 bFnBtn.innerText = `${fn}() =`;
                 bVarBtn.innerText = `${v} =`;
                 bVarBtn.classList.remove('hidden');
-                document.getElementById('d2-right-subhint').innerText = `Börja med att skriva formeln ${fSig} = ... i a)`;
+                document.getElementById('d2-right-subhint').innerText = `Steg 1: Skriv formeln ${fSig} = ... och tolka den`;
             } else {
                 document.getElementById('d2-label-a').innerText = `Beräkna funktionsvärdet:`;
                 aFnBtn.innerText = `${fn}() =`;
                 aVarBtn.innerText = `${v} =`;
                 aVarBtn.classList.remove('hidden');
 
-                promptBWrap.classList.remove('hidden');
-                rowB.classList.remove('hidden');
-
                 document.getElementById('d2-label-b').innerText = `Lös ekvationen:`;
                 bFnBtn.innerText = `${fn}() =`;
                 bVarBtn.innerText = `${v} =`;
                 bVarBtn.classList.remove('hidden');
-                document.getElementById('d2-right-subhint').innerText = `Skriv t.ex. ${fn}(${d2Current.xA}) = ... i a) och ${v} = ... i b)`;
+                document.getElementById('d2-right-subhint').innerText = `Steg 1: Beräkna och tolka a)`;
             }
 
             const inpA = document.getElementById('d2-input-a');
@@ -2860,25 +2975,15 @@
             inpB.disabled = false;
             document.getElementById('d2-submit-b').disabled = false;
 
-            renderD2MeaningOptions();
+            renderD2MeaningOptionsA();
+            renderD2MeaningOptionsB();
 
             if (activeTab === 2) inpA.focus();
         }
 
         function revealD2Hint() {
             if (!d2Current) return;
-            let text = "";
-            if (d2Current.taskMode === 'writeAndApply') {
-                text = !d2SolvedA ? d2Current.hintStrA : d2Current.hintStrB;
-            } else {
-                if (!d2SolvedA && !d2SolvedB) {
-                    text = `${d2Current.hintStrA} | ${d2Current.hintStrB}`;
-                } else if (!d2SolvedA) {
-                    text = d2Current.hintStrA;
-                } else {
-                    text = d2Current.hintStrB;
-                }
-            }
+            const text = !d2SolvedA ? d2Current.hintStrA : d2Current.hintStrB;
             document.getElementById('d2-hint-text').innerText = text;
             document.getElementById('d2-hint-box').classList.remove('hidden');
             document.getElementById('d2-hint-btn').classList.add('hidden');
@@ -2909,10 +3014,10 @@
             }
         }
 
-        function renderD2MeaningOptions() {
-            const box = document.getElementById('d2-meaning-options');
-            box.innerHTML = d2Current.meaningOptions.map((opt, idx) => `
-                <button id="d2-mopt-${idx}" onclick="answerD2Interpretation(${idx})"
+        function renderD2MeaningOptionsA() {
+            const box = document.getElementById('d2-meaning-options-a');
+            box.innerHTML = d2Current.meaningOptionsA.map((opt, idx) => `
+                <button id="d2-mopt-a-${idx}" onclick="answerD2InterpretationA(${idx})"
                         class="w-full text-left px-3 py-1.5 rounded-lg border dark:border-slate-700 border-slate-300 dark:bg-slate-950 bg-white dark:text-slate-100 text-slate-900 hover:border-indigo-500 text-xs sm:text-sm font-normal transition leading-snug flex items-center gap-2.5">
                     <span class="w-5 h-5 rounded bg-indigo-600/20 dark:text-indigo-400 text-indigo-700 border border-indigo-500/40 flex items-center justify-center text-xs font-semibold shrink-0">${idx + 1}</span>
                     <span>${opt.text}</span>
@@ -2920,10 +3025,15 @@
             `).join('');
         }
 
-        function onBothD2PartsSolved() {
-            document.getElementById('d2-interpret-prompt').classList.remove('hidden');
-            document.getElementById('d2-interpret-box').classList.remove('hidden');
-            document.getElementById('d2-hint-box').classList.add('hidden');
+        function renderD2MeaningOptionsB() {
+            const box = document.getElementById('d2-meaning-options-b');
+            box.innerHTML = d2Current.meaningOptionsB.map((opt, idx) => `
+                <button id="d2-mopt-b-${idx}" onclick="answerD2InterpretationB(${idx})"
+                        class="w-full text-left px-3 py-1.5 rounded-lg border dark:border-slate-700 border-slate-300 dark:bg-slate-950 bg-white dark:text-slate-100 text-slate-900 hover:border-indigo-500 text-xs sm:text-sm font-normal transition leading-snug flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded bg-indigo-600/20 dark:text-indigo-400 text-indigo-700 border border-indigo-500/40 flex items-center justify-center text-xs font-semibold shrink-0">${idx + 1}</span>
+                    <span>${opt.text}</span>
+                </button>
+            `).join('');
         }
 
         function checkD2PartA() {
@@ -2942,7 +3052,7 @@
                 return;
             }
 
-            // Branch 1: Write Your Own Function in a) (Questions 6–8)
+            // Branch 1: Write Your Own Function in a) (Questions 3–4)
             if (d2Current.taskMode === 'writeAndApply') {
                 const fSig = `${d2Current.fnName}(${d2Current.varName})`;
                 const res = validateLinearFormulaAnswer(userVal, {
@@ -2956,21 +3066,17 @@
                     d2SolvedA = true;
                     registerCorrectAction();
                     input.disabled = true;
+                    input.blur();
                     document.getElementById('d2-submit-a').disabled = true;
 
-                    // Unlock deluppgift b)
-                    document.getElementById('d2-prompt-b-wrap').classList.remove('hidden');
-                    document.getElementById('d2-row-b').classList.remove('hidden');
                     document.getElementById('d2-hint-box').classList.add('hidden');
-                    document.getElementById('d2-hint-btn').classList.remove('hidden');
-                    document.getElementById('d2-right-subhint').innerText = `Använd din funktion ${d2Current.ansStrA} i b)`;
+                    document.getElementById('d2-interpret-prompt-a').classList.remove('hidden');
+                    document.getElementById('d2-interpret-box-a').classList.remove('hidden');
 
                     banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2 text-xs sm:text-sm dark:text-emerald-200 text-emerald-950 space-y-1.5";
-                    msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Rätt funktion i a)!</strong> (${d2Current.ansStrA}) Besvara nu <strong>b)</strong>.</span>`;
+                    msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Rätt funktion i a)!</strong> (${d2Current.ansStrA}) Tolka nu vad formeln betyder innan du går vidare till <strong>b)</strong>.</span>`;
                     banner.classList.remove('hidden');
                     nextRow.classList.add('hidden');
-
-                    document.getElementById('d2-input-b').focus();
                     return;
                 }
 
@@ -3037,7 +3143,7 @@
                 return;
             }
 
-            // Branch 2: Symbolic Bridge Evaluation in a) (Questions 1–5)
+            // Branch 2: Symbolic Bridge Evaluation in a) (Questions 1–2)
             const res = validateDirectAnswer(userVal, d2Current.validationA);
             const { tpl, k, m, xA, fnName, varName } = d2Current;
 
@@ -3045,18 +3151,15 @@
                 d2SolvedA = true;
                 registerCorrectAction();
                 input.disabled = true;
+                input.blur();
                 document.getElementById('d2-submit-a').disabled = true;
 
-                if (d2SolvedB) {
-                    input.blur();
-                    onBothD2PartsSolved();
-                    banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2 text-xs sm:text-sm dark:text-emerald-200 text-emerald-950 space-y-1.5";
-                    msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Både a) och b) är rätt!</strong> Välj nu rätt tolkning ovan.</span>`;
-                } else {
-                    banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2 text-xs sm:text-sm dark:text-emerald-200 text-emerald-950 space-y-1.5";
-                    msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Rätt på a)!</strong> (${d2Current.ansStrA}) Lös nu <strong>b)</strong>.</span>`;
-                    document.getElementById('d2-input-b').focus();
-                }
+                document.getElementById('d2-hint-box').classList.add('hidden');
+                document.getElementById('d2-interpret-prompt-a').classList.remove('hidden');
+                document.getElementById('d2-interpret-box-a').classList.remove('hidden');
+
+                banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2 text-xs sm:text-sm dark:text-emerald-200 text-emerald-950 space-y-1.5";
+                msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Rätt på a)!</strong> (${d2Current.ansStrA}) Tolka nu vad ditt svar betyder innan du går vidare till <strong>b)</strong>.</span>`;
                 banner.classList.remove('hidden');
                 nextRow.classList.add('hidden');
                 return;
@@ -3115,9 +3218,60 @@
             nextRow.classList.add('hidden');
         }
 
+        function answerD2InterpretationA(idx) {
+            if (!d2Current || !d2SolvedA || d2InterpretedA) return;
+            const chosen = d2Current.meaningOptionsA[idx];
+            if (!chosen) return;
+            const btn = document.getElementById(`d2-mopt-a-${idx}`);
+            const banner = document.getElementById('d2-feedback-banner');
+            const msg = document.getElementById('d2-feedback-msg');
+            const nextRow = document.getElementById('d2-next-row');
+
+            if (chosen.isCorrect) {
+                d2InterpretedA = true;
+                registerCorrectAction();
+
+                // Collapse a)'s interpretation choices into a compact confirmed badge so b) fits cleanly on one screen
+                document.getElementById('d2-interpret-box-a').classList.add('hidden');
+                document.getElementById('d2-interpreted-text-a').innerText = chosen.text;
+                document.getElementById('d2-interpreted-badge-a').classList.remove('hidden');
+
+                // Unlock deluppgift b) on both left and right panels
+                document.getElementById('d2-prompt-b-wrap').classList.remove('hidden');
+                document.getElementById('d2-row-b').classList.remove('hidden');
+                document.getElementById('d2-hint-box').classList.add('hidden');
+                document.getElementById('d2-hint-btn').classList.remove('hidden');
+
+                document.getElementById('d2-right-subhint').innerText = d2Current.taskMode === 'writeAndApply'
+                    ? `Steg 2: Använd din funktion ${d2Current.ansStrA} i b)`
+                    : `Steg 2: Lös och tolka b)`;
+
+                banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2 text-xs sm:text-sm dark:text-emerald-200 text-emerald-950 space-y-1.5";
+                msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Rätt tolkning av a)!</strong> Lös nu deluppgift <strong>b)</strong>.</span>`;
+                banner.classList.remove('hidden');
+                nextRow.classList.add('hidden');
+
+                document.getElementById('d2-input-b').focus();
+            } else {
+                d2Score = Math.max(0, d2Score - 1);
+                document.getElementById('d2-score').innerText = `Klarade: ${d2Score} / ${d2Target}`;
+                registerMistakeAction();
+
+                btn.className = "w-full text-left px-3 py-1.5 rounded-lg border border-rose-500 bg-rose-500/20 dark:text-rose-300 text-rose-800 text-xs sm:text-sm font-normal transition leading-snug flex items-center gap-2.5";
+                btn.disabled = true;
+
+                const errHint = d2Current.taskMode === 'writeAndApply'
+                    ? `Inte riktigt — kontrollera vilket tal som är startvärdet och vilket som är förändringen per enhet.`
+                    : `Inte riktigt — kontrollera vad talet i parentesen respektive funktionsvärdet mäter.`;
+                banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-2 text-xs sm:text-sm dark:text-rose-200 text-rose-950 space-y-1.5";
+                msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i> <span>${errHint}</span>`;
+                banner.classList.remove('hidden');
+                nextRow.classList.add('hidden');
+            }
+        }
+
         function checkD2PartB() {
-            if (!d2Current || d2SolvedB) return;
-            if (d2Current.taskMode === 'writeAndApply' && !d2SolvedA) return;
+            if (!d2Current || !d2InterpretedA || d2SolvedB) return;
 
             const input = document.getElementById('d2-input-b');
             const userVal = input.value.trim();
@@ -3141,18 +3295,15 @@
                 d2SolvedB = true;
                 registerCorrectAction();
                 input.disabled = true;
+                input.blur();
                 document.getElementById('d2-submit-b').disabled = true;
 
-                if (d2SolvedA) {
-                    input.blur();
-                    onBothD2PartsSolved();
-                    banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2 text-xs sm:text-sm dark:text-emerald-200 text-emerald-950 space-y-1.5";
-                    msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Både a) och b) är rätt!</strong> Välj nu rätt tolkning ovan.</span>`;
-                } else {
-                    banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2 text-xs sm:text-sm dark:text-emerald-200 text-emerald-950 space-y-1.5";
-                    msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Rätt på b)!</strong> (${d2Current.ansStrB}) Besvara nu även <strong>a)</strong>.</span>`;
-                    document.getElementById('d2-input-a').focus();
-                }
+                document.getElementById('d2-hint-box').classList.add('hidden');
+                document.getElementById('d2-interpret-prompt-b').classList.remove('hidden');
+                document.getElementById('d2-interpret-box-b').classList.remove('hidden');
+
+                banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2 text-xs sm:text-sm dark:text-emerald-200 text-emerald-950 space-y-1.5";
+                msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i> <span><strong>Rätt på b)!</strong> (${d2Current.ansStrB}) Tolka nu vad ditt svar på <strong>b)</strong> betyder.</span>`;
                 banner.classList.remove('hidden');
                 nextRow.classList.add('hidden');
                 return;
@@ -3222,24 +3373,25 @@
             nextRow.classList.add('hidden');
         }
 
-        function answerD2Interpretation(idx) {
-            if (!d2Current || !d2SolvedA || !d2SolvedB || d2QuestionCompleted) return;
-            const chosen = d2Current.meaningOptions[idx];
+        function answerD2InterpretationB(idx) {
+            if (!d2Current || !d2SolvedB || d2InterpretedB || d2QuestionCompleted) return;
+            const chosen = d2Current.meaningOptionsB[idx];
             if (!chosen) return;
-            const btn = document.getElementById(`d2-mopt-${idx}`);
+            const btn = document.getElementById(`d2-mopt-b-${idx}`);
             const banner = document.getElementById('d2-feedback-banner');
             const msg = document.getElementById('d2-feedback-msg');
             const nextRow = document.getElementById('d2-next-row');
 
             if (chosen.isCorrect) {
+                d2InterpretedB = true;
                 d2QuestionCompleted = true;
                 d2Score++;
                 registerCorrectAction();
                 document.getElementById('d2-score').innerText = `Klarade: ${d2Score} / ${d2Target}`;
 
                 btn.className = "w-full text-left px-3 py-1.5 rounded-lg border-2 border-emerald-500 bg-emerald-500 text-slate-950 text-xs sm:text-sm font-semibold transition leading-snug flex items-center gap-2.5";
-                d2Current.meaningOptions.forEach((_, i) => {
-                    const b = document.getElementById(`d2-mopt-${i}`);
+                d2Current.meaningOptionsB.forEach((_, i) => {
+                    const b = document.getElementById(`d2-mopt-b-${i}`);
                     if (b) b.disabled = true;
                 });
 
@@ -3261,9 +3413,7 @@
                 btn.className = "w-full text-left px-3 py-1.5 rounded-lg border border-rose-500 bg-rose-500/20 dark:text-rose-300 text-rose-800 text-xs sm:text-sm font-normal transition leading-snug flex items-center gap-2.5";
                 btn.disabled = true;
 
-                const errHint = d2Current.taskMode === 'writeAndApply'
-                    ? `Inte riktigt — kontrollera startvärdet, förändringen per enhet och svaret i b).`
-                    : `Inte riktigt — kontrollera vilket tal som mäter ${d2Current.tpl.unitPlur} och vilket som mäter ${d2Current.tpl.yDisplayUnit}.`;
+                const errHint = `Inte riktigt — kontrollera vilket tal som mäter ${d2Current.tpl.unitPlur} och vilket som mäter ${d2Current.tpl.yDisplayUnit}.`;
                 banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-2 text-xs sm:text-sm dark:text-rose-200 text-rose-950 space-y-1.5";
                 msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i> <span>${errHint}</span>`;
                 banner.classList.remove('hidden');
@@ -3698,7 +3848,12 @@
                     ? `Mellan ${v} = ${x1} och ${v} = ${x2} ${tpl.unitPlur} ökar värdet med ${formatSvNum(diffVal)} ${tpl.yDisplayUnit}.`
                     : `Mellan ${v} = ${x1} och ${v} = ${x2} ${tpl.unitPlur} minskar värdet med ${formatSvNum(diffVal)} ${tpl.yDisplayUnit}.`;
 
-                const meaningD2 = `Startvärdet vid ${v} = 0 är ${formatSvNum(diffVal)} ${tpl.yDisplayUnit}.`;
+                const meaningD2 = `Efter ${x2} ${tpl.unitPlur} är det totala värdet ${formatSvNum(diffVal)} ${tpl.yDisplayUnit}.`;
+
+                const fnLower = fn.toLowerCase();
+                const expectedLhsList = isDecrease
+                    ? [`${fnLower}(${x1})-${fnLower}(${x2})`]
+                    : [`${fnLower}(${x2})-${fnLower}(${x1})`];
 
                 return {
                     taskMode: 'value',
@@ -3709,22 +3864,20 @@
                     questionTitle: promptText,
                     ansStr: ansDisplay,
                     hintStr: isDecrease
-                        ? `Beräkna först ${fn}(${x1}) = ${formatSvNum(y1)} och ${fn}(${x2}) = ${formatSvNum(y2)}, och ta sedan ${formatSvNum(y1)} ${MINUS} ${formatSvNum(y2)}.`
-                        : `Beräkna först ${fn}(${x2}) = ${formatSvNum(y2)} och ${fn}(${x1}) = ${formatSvNum(y1)}, och ta sedan ${formatSvNum(y2)} ${MINUS} ${formatSvNum(y1)}.`,
+                        ? `Beräkna först ${fn}(${x1}) = ${formatSvNum(y1)} och ${fn}(${x2}) = ${formatSvNum(y2)}, och ta sedan differensen ${fn}(${x1}) ${MINUS} ${fn}(${x2}).`
+                        : `Beräkna först ${fn}(${x2}) = ${formatSvNum(y2)} och ${fn}(${x1}) = ${formatSvNum(y1)}, och ta sedan differensen ${fn}(${x2}) ${MINUS} ${fn}(${x1}).`,
                     meaningOptions: shuffleOptions([
                         { text: meaningCorrect, isCorrect: true },
                         { text: meaningD1, isCorrect: false },
                         { text: meaningD2, isCorrect: false }
                     ]),
                     validation: {
-                        requireEquals: false,
-                        expectedLhsList: isDecrease
-                            ? [`${fn.toLowerCase()}(${x1})-${fn.toLowerCase()}(${x2})`]
-                            : [`${fn.toLowerCase()}(${x2})-${fn.toLowerCase()}(${x1})`],
+                        requireEquals: true,
+                        expectedLhsList,
                         wrongLhsPrefixes: [v.toLowerCase()],
                         expectedNum: diffVal,
                         forbidUnit: true,
-                        forbidUnitMsg: `Skriv enbart talet (eller ${ansDisplay}) — enheten väljer du i tolkningen.`
+                        forbidUnitMsg: `Skriv svaret med enbart talet efter likhetstecknet — enheten väljer du i tolkningen.`
                     }
                 };
             }
@@ -3738,35 +3891,29 @@
 
             document.getElementById('f5-scenario-text').innerText = f5Current.scenarioText;
             document.getElementById('f5-title').innerText = f5Current.questionTitle;
-
+            document.getElementById('f5-interpret-prompt').classList.add('hidden');
             document.getElementById('f5-hint-box').classList.add('hidden');
             document.getElementById('f5-hint-btn').classList.remove('hidden');
 
-            document.getElementById('f5-interpret-prompt').classList.add('hidden');
-            document.getElementById('f5-interpret-box').classList.add('hidden');
-
-            document.getElementById('f5-feedback-banner').classList.add('hidden');
-            document.getElementById('f5-next-row').classList.add('hidden');
-            document.getElementById('f5-celebration-banner').classList.add('hidden');
-
             const fnBtn = document.getElementById('f5-btn-fn');
             const varBtn = document.getElementById('f5-btn-var');
+            const fmtHint = document.getElementById('f5-format-hint');
 
             if (f5Current.taskMode === 'writeFunction') {
                 const fSig = `${f5Current.fnName}(${f5Current.varName})`;
-                document.getElementById('f5-format-hint').innerText = `Skriv funktionsuttrycket ${fSig} = ...:`;
-                fnBtn.classList.remove('hidden');
+                fmtHint.innerText = `Skriv funktionsuttrycket ${fSig} = ...:`;
                 fnBtn.innerText = `${fSig} =`;
+                fnBtn.classList.remove('hidden');
                 varBtn.classList.add('hidden');
             } else if (f5Current.subtype === 'compare') {
-                document.getElementById('f5-format-hint').innerText = `Skriv svaret på formen x = ...:`;
+                fmtHint.innerText = `Skriv ekvationslösningen:`;
                 fnBtn.classList.add('hidden');
-                varBtn.classList.remove('hidden');
                 varBtn.innerText = `x =`;
+                varBtn.classList.remove('hidden');
             } else {
-                document.getElementById('f5-format-hint').innerText = `Skriv differensen (t.ex. ${f5Current.ansStr.split('=')[0].trim()} = ...):`;
+                fmtHint.innerText = `Skriv differensen med funktionsnotering:`;
+                fnBtn.innerText = `${f5Current.fnName}() ${MINUS} ${f5Current.fnName}() =`;
                 fnBtn.classList.remove('hidden');
-                fnBtn.innerText = `${f5Current.ansStr.split('=')[0].trim()} =`;
                 varBtn.classList.add('hidden');
             }
 
@@ -3774,9 +3921,12 @@
             inp.value = '';
             inp.disabled = false;
             document.getElementById('f5-submit-btn').disabled = false;
+            document.getElementById('f5-interpret-box').classList.add('hidden');
+            document.getElementById('f5-feedback-banner').classList.add('hidden');
+            document.getElementById('f5-next-row').classList.add('hidden');
+            document.getElementById('f5-celebration-banner').classList.add('hidden');
 
             renderF5MeaningOptions();
-
             if (activeTab === 4) inp.focus();
         }
 
@@ -3790,18 +3940,24 @@
         function insertF5FuncPrefix() {
             if (!f5Current) return;
             const input = document.getElementById('f5-input-ans');
+            if (!input || input.disabled) return;
+            const fn = f5Current.fnName;
+
             if (f5Current.taskMode === 'writeFunction') {
-                input.value = `${f5Current.fnName}(${f5Current.varName}) = `;
-            } else {
-                input.value = `${f5Current.ansStr.split('=')[0].trim()} = `;
+                input.value = `${fn}(${f5Current.varName}) = `;
+                input.focus();
+                input.setSelectionRange(input.value.length, input.value.length);
+            } else if (f5Current.subtype === 'intervalDiff') {
+                input.value = `${fn}() ${MINUS} ${fn}() = `;
+                input.focus();
+                input.setSelectionRange(fn.length + 1, fn.length + 1);
             }
-            input.focus();
-            input.setSelectionRange(input.value.length, input.value.length);
         }
 
         function insertF5VarPrefix() {
             if (!f5Current) return;
             const input = document.getElementById('f5-input-ans');
+            if (!input || input.disabled) return;
             input.value = `${f5Current.varName} = `;
             input.focus();
         }
@@ -3810,7 +3966,7 @@
             const box = document.getElementById('f5-meaning-options');
             box.innerHTML = f5Current.meaningOptions.map((opt, idx) => `
                 <button id="f5-mopt-${idx}" onclick="answerF5Interpretation(${idx})"
-                        class="w-full text-left px-3 py-2 rounded-lg border dark:border-slate-700 border-slate-300 dark:bg-slate-950 bg-white dark:text-slate-100 text-slate-900 hover:border-indigo-500 text-sm font-normal transition leading-snug flex items-center gap-2.5">
+                        class="w-full text-left px-3.5 py-2 rounded-lg border dark:border-slate-700 border-slate-300 dark:bg-slate-950 bg-white dark:text-slate-100 text-slate-900 hover:border-indigo-500 text-sm font-normal transition leading-snug flex items-center gap-2.5">
                     <span class="w-5 h-5 rounded bg-indigo-600/20 dark:text-indigo-400 text-indigo-700 border border-indigo-500/40 flex items-center justify-center text-xs font-semibold shrink-0">${idx + 1}</span>
                     <span>${opt.text}</span>
                 </button>
@@ -3827,13 +3983,12 @@
 
             if (!userVal) {
                 banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-3 text-sm dark:text-rose-200 text-rose-950 space-y-2";
-                msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Skriv ett svar i rutan innan du rättar.`;
+                msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Skriv ditt svar innan du rättar.`;
                 banner.classList.remove('hidden');
                 nextRow.classList.add('hidden');
                 return;
             }
 
-            // Branch 1: Type 4 Two-Step Function Modeling (writeFunction)
             if (f5Current.taskMode === 'writeFunction') {
                 const fSig = `${f5Current.fnName}(${f5Current.varName})`;
                 const res = validateLinearFormulaAnswer(userVal, {
@@ -3852,10 +4007,9 @@
 
                     document.getElementById('f5-interpret-prompt').classList.remove('hidden');
                     document.getElementById('f5-interpret-box').classList.remove('hidden');
-                    document.getElementById('f5-hint-box').classList.add('hidden');
 
                     banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-3 text-sm dark:text-emerald-200 text-emerald-950 space-y-2";
-                    msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> <strong>Rätt funktion!</strong> (${f5Current.ansStr}) Välj nu rätt tolkning ovan.`;
+                    msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> <strong>Rätt funktion!</strong> (${f5Current.ansStr}) Välj nu vad formeln betyder.`;
                     banner.classList.remove('hidden');
                     nextRow.classList.add('hidden');
                     return;
@@ -3887,7 +4041,7 @@
 
                 if (res.status === 'has_unit') {
                     banner.className = "dark:bg-amber-950/80 bg-amber-100 border border-amber-500 rounded-xl p-3 text-sm dark:text-amber-200 text-amber-950 space-y-2";
-                    msg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i> Skriv funktionen utan enheter i formeln — enheterna väljer du i tolkningen.`;
+                    msg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i> Skriv funktionen utan enheter i formeln.`;
                     banner.classList.remove('hidden');
                     nextRow.classList.add('hidden');
                     return;
@@ -3895,7 +4049,7 @@
 
                 if (res.status === 'wrong_var_in_expr') {
                     banner.className = "dark:bg-amber-950/80 bg-amber-100 border border-amber-500 rounded-xl p-3 text-sm dark:text-amber-200 text-amber-950 space-y-2";
-                    msg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i> Använd variabeln <strong>${f5Current.varName}</strong> i högerledet så att den stämmer med <strong>${fSig}</strong>.`;
+                    msg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i> Använd variabeln <strong>${f5Current.varName}</strong> i högerledet.`;
                     banner.classList.remove('hidden');
                     nextRow.classList.add('hidden');
                     return;
@@ -3906,15 +4060,15 @@
                 document.getElementById('f5-score').innerText = `Klarade: ${f5Score} / 6`;
                 registerMistakeAction();
 
-                if (f5WrongCount >= 2) {
-                    revealF5Hint();
-                }
+                if (f5WrongCount >= 2) revealF5Hint();
 
-                let diagnostic = `Kontrollera först förändringen per enhet (lutningen k) och sedan startvärdet (m) i formeln <strong>${fSig} = ...</strong>.`;
+                let diagnostic = `Beräkna förändringen per enhet och kombinera med startvärdet för att skriva <strong>${fSig} = ...</strong>.`;
                 if (res.status === 'missing_var') {
                     diagnostic = `Glöm inte variabeln <strong>${f5Current.varName}</strong> i formeln!`;
+                } else if (res.status === 'swapped_km') {
+                    diagnostic = `Det ser ut som att du har bytt plats på startvärdet och förändringen per enhet.`;
                 } else if (res.status === 'wrong_sign_k') {
-                    diagnostic = `Kontrollera tecknet framför förändringen med <strong>${f5Current.varName}</strong> (ökar eller minskar mängden?).`;
+                    diagnostic = `Kontrollera tecknet framför förändringen med <strong>${f5Current.varName}</strong> — ökar eller minskar värdet?`;
                 }
 
                 banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-3 text-sm dark:text-rose-200 text-rose-950 space-y-2";
@@ -3924,7 +4078,6 @@
                 return;
             }
 
-            // Branch 2: Compare / Interval value validation
             const res = validateDirectAnswer(userVal, f5Current.validation);
 
             if (res.status === 'ok') {
@@ -3936,26 +4089,29 @@
 
                 document.getElementById('f5-interpret-prompt').classList.remove('hidden');
                 document.getElementById('f5-interpret-box').classList.remove('hidden');
-                document.getElementById('f5-hint-box').classList.add('hidden');
 
                 banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-3 text-sm dark:text-emerald-200 text-emerald-950 space-y-2";
-                msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> <strong>Rätt uträkning!</strong> (${f5Current.ansStr}) Välj nu rätt tolkning ovan.`;
+                msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> <strong>Rätt!</strong> (${f5Current.ansStr}) Välj nu rätt tolkning.`;
                 banner.classList.remove('hidden');
                 nextRow.classList.add('hidden');
                 return;
             }
 
             if (res.status === 'missing_lhs') {
+                const exampleFmt = f5Current.subtype === 'compare'
+                    ? `<strong>x = ...</strong>`
+                    : `<strong>${f5Current.ansStr.split('=')[0].trim()} = ...</strong>`;
                 banner.className = "dark:bg-amber-950/80 bg-amber-100 border border-amber-500 rounded-xl p-3 text-sm dark:text-amber-200 text-amber-950 space-y-2";
-                msg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i> Skriv ekvationslösningen med likhetstecken, t.ex. <strong>${f5Current.varName} = ...</strong>.`;
+                msg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i> Skriv hela uttrycket med likhetstecken, t.ex. ${exampleFmt}.`;
                 banner.classList.remove('hidden');
                 nextRow.classList.add('hidden');
                 return;
             }
 
-            if (res.status === 'used_y' || res.status === 'bad_lhs') {
+            if (res.status === 'bad_lhs') {
+                const lhsExpected = f5Current.ansStr.split('=')[0].trim();
                 banner.className = "dark:bg-amber-950/80 bg-amber-100 border border-amber-500 rounded-xl p-3 text-sm dark:text-amber-200 text-amber-950 space-y-2";
-                msg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i> Kontrollera vänsterledet i ditt svar (t.ex. <strong>${f5Current.ansStr.split('=')[0].trim()} = ...</strong>).`;
+                msg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i> Kontrollera vänsterledet — här ska det stå <strong>${lhsExpected} = ...</strong>.`;
                 banner.classList.remove('hidden');
                 nextRow.classList.add('hidden');
                 return;
@@ -3974,18 +4130,15 @@
             document.getElementById('f5-score').innerText = `Klarade: ${f5Score} / 6`;
             registerMistakeAction();
 
-            if (f5WrongCount >= 2) {
-                revealF5Hint();
-            }
+            if (f5WrongCount >= 2) revealF5Hint();
 
             pulseCalculatorHint();
-
-            const diagnostic = f5Current.subtype === 'compare'
-                ? `Inte riktigt — sätt uttrycken lika med varandra: <strong>K₁(x) = K₂(x)</strong> och lös ut x.`
-                : `Inte riktigt — beräkna först båda funktionsvärdena och ta sedan skillnaden mellan dem.`;
+            const diag = f5Current.subtype === 'compare'
+                ? `Inte riktigt — sätt uttrycken lika med varandra och lös ut x = ...`
+                : `Inte riktigt — beräkna båda funktionsvärdena först och ta sedan skillnaden mellan dem.`;
 
             banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-3 text-sm dark:text-rose-200 text-rose-950 space-y-2";
-            msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> ${diagnostic}`;
+            msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> ${diag}`;
             banner.classList.remove('hidden');
             nextRow.classList.add('hidden');
         }
@@ -4005,7 +4158,7 @@
                 registerCorrectAction();
                 document.getElementById('f5-score').innerText = `Klarade: ${f5Score} / 6`;
 
-                btn.className = "w-full text-left px-3 py-2 rounded-lg border-2 border-emerald-500 bg-emerald-500 text-slate-950 text-sm font-semibold transition leading-snug flex items-center gap-2.5";
+                btn.className = "w-full text-left px-3.5 py-2 rounded-lg border-2 border-emerald-500 bg-emerald-500 text-slate-950 text-sm font-semibold transition leading-snug flex items-center gap-2.5";
                 f5Current.meaningOptions.forEach((_, i) => {
                     const b = document.getElementById(`f5-mopt-${i}`);
                     if (b) b.disabled = true;
@@ -4025,11 +4178,11 @@
                 document.getElementById('f5-score').innerText = `Klarade: ${f5Score} / 6`;
                 registerMistakeAction();
 
-                btn.className = "w-full text-left px-3 py-2 rounded-lg border border-rose-500 bg-rose-500/20 dark:text-rose-300 text-rose-800 text-sm font-normal transition leading-snug flex items-center gap-2.5";
+                btn.className = "w-full text-left px-3.5 py-2 rounded-lg border border-rose-500 bg-rose-500/20 dark:text-rose-300 text-rose-800 text-sm font-normal transition leading-snug flex items-center gap-2.5";
                 btn.disabled = true;
 
                 banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-3 text-sm dark:text-rose-200 text-rose-950 space-y-2";
-                msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Inte riktigt — kontrollera vad x respektive funktionsvärdet står för i situationen.`;
+                msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> <strong>Inte riktigt</strong> — kontrollera vad varje tal i beräkningen står för i sammanhanget.`;
                 banner.classList.remove('hidden');
                 nextRow.classList.add('hidden');
             }
@@ -4048,39 +4201,34 @@
 
         /* ---------------- INITIALIZATION ---------------- */
         window.addEventListener('DOMContentLoaded', () => {
-            resizeCanvas('demo-canvas');
-            selectDemoScenario('surfbrada');
             setupDemoCanvasEvents();
-
-            // Attach smart auto-spacing to math text inputs
             attachSmartMathInput('d2-input-a');
             attachSmartMathInput('d2-input-b');
             attachSmartMathInput('f5-input-ans');
 
-            // Enter key inside Fas 2 & Fas 4 inputs
-            document.getElementById('d2-input-a').addEventListener('keydown', (e) => {
+            document.getElementById('d2-input-a').addEventListener('keypress', (e) => {
                 if (e.key === 'Enter' && !d2SolvedA) {
                     e.preventDefault();
                     e.stopPropagation();
                     checkD2PartA();
                 }
             });
-
-            document.getElementById('d2-input-b').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !d2SolvedB) {
+            document.getElementById('d2-input-b').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && d2InterpretedA && !d2SolvedB) {
                     e.preventDefault();
                     e.stopPropagation();
                     checkD2PartB();
                 }
             });
-
-            document.getElementById('f5-input-ans').addEventListener('keydown', (e) => {
+            document.getElementById('f5-input-ans').addEventListener('keypress', (e) => {
                 if (e.key === 'Enter' && !f5CalcSolved) {
                     e.preventDefault();
                     e.stopPropagation();
                     checkF5Answer();
                 }
             });
+
+            switchTab(0);
         });
 
         window.addEventListener('resize', () => {
