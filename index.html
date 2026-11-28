@@ -317,7 +317,7 @@
                     <h2 class="text-base font-bold dark:text-white text-slate-900">Vilket värde är givet?</h2>
                 </div>
                 <div class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-700 border-slate-300 px-3 py-1 rounded-xl text-sm font-semibold dark:text-amber-300 text-amber-800" id="f0-score">
-                    Framsteg: 0 / 10
+                    Framsteg: 0 / 8
                 </div>
             </div>
 
@@ -371,11 +371,11 @@
                         </button>
                     </div>
 
-                    <!-- MILESTONE CHOICE BANNER (10 / 10) -->
+                    <!-- MILESTONE CHOICE BANNER (8 / 8) -->
                     <div id="f0-milestone-banner" class="hidden w-full dark:bg-emerald-950/90 bg-emerald-100 border-2 border-emerald-500 rounded-2xl p-3.5 text-left space-y-2">
                         <div class="font-bold dark:text-emerald-400 text-emerald-800 text-base flex items-center gap-2">
                             <i class="fa-solid fa-circle-check text-lg"></i>
-                            <span>Fas 1 avklarad! (10 / 10)</span>
+                            <span>Fas 1 avklarad! (8 / 8)</span>
                         </div>
                         <p class="text-sm dark:text-emerald-100 text-emerald-950 font-normal">
                             Fas 2 (Direkt) är nu upplåst. Där tränar du först på att beräkna, lösa ekvationer och tolka varje deluppgift med givna funktioner (1–2) och sedan på att skriva egna funktioner och använda dem (3–4).
@@ -456,11 +456,19 @@
                     </div>
 
                     <!-- PROGRESSIVE ALGEBRAIC HINT BOX -->
-                    <div id="d2-hint-box" class="hidden dark:bg-amber-950/60 bg-amber-50 border border-amber-500/60 rounded-xl p-2.5 text-xs sm:text-sm dark:text-amber-200 text-amber-950 space-y-1">
-                        <div class="font-bold text-xs uppercase tracking-wider dark:text-amber-400 text-amber-800 flex items-center gap-1.5">
-                            <i class="fa-solid fa-lightbulb"></i> Uppställning
+                    <div class="space-y-2">
+                        <div id="d2-hint-box" class="hidden dark:bg-amber-950/60 bg-amber-50 border border-amber-500/60 rounded-xl p-2.5 text-xs sm:text-sm dark:text-amber-200 text-amber-950 space-y-1">
+                            <div class="font-bold text-xs uppercase tracking-wider dark:text-amber-400 text-amber-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lightbulb"></i> Uppställning
+                            </div>
+                            <p id="d2-hint-text" class="font-normal leading-snug"></p>
                         </div>
-                        <p id="d2-hint-text" class="font-normal leading-snug"></p>
+
+                        <!-- ANTECKNINGSBOK REMINDER -->
+                        <div class="dark:bg-indigo-950/50 bg-indigo-50 border border-indigo-400/50 dark:border-indigo-700/70 rounded-xl px-3 py-2 text-xs sm:text-sm dark:text-indigo-200 text-indigo-950 flex items-start gap-2">
+                            <i class="fa-solid fa-book dark:text-indigo-400 text-indigo-600 mt-0.5 shrink-0"></i>
+                            <span class="font-normal leading-snug">Skriv alltid din <strong>uppställning eller ekvation i din anteckningsbok</strong> innan du räknar ut svaret.</span>
+                        </div>
                     </div>
                 </div>
 
@@ -474,30 +482,32 @@
                             <span id="d2-right-subhint" class="text-xs dark:text-slate-400 text-slate-500">Börja med deluppgift a)</span>
                         </div>
 
-                        <!-- DELUPPGIFT a) INPUT + IMMEDIATE TOLKNING -->
+                        <!-- DELUPPGIFT a) INPUT + SNABB BUTTONS UNDERNEATH + IMMEDIATE TOLKNING -->
                         <div id="d2-row-a" class="space-y-1.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs sm:text-sm font-semibold dark:text-slate-200 text-slate-800 flex items-center gap-1.5">
                                     <span class="px-1.5 py-0.5 rounded bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 border border-indigo-500/40 text-xs font-bold">a)</span>
                                     <span id="d2-label-a">Svar på a):</span>
                                 </span>
-                                <div class="flex gap-1.5">
-                                    <button type="button" onclick="insertD2Prefix('a', 'fn')" id="d2-a-fn-btn" class="px-2.5 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold text-xs sm:text-sm transition shadow-sm">
-                                        K() =
-                                    </button>
-                                    <button type="button" onclick="insertD2Prefix('a', 'var')" id="d2-a-var-btn" class="px-2.5 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold text-xs sm:text-sm transition shadow-sm">
-                                        x =
-                                    </button>
-                                </div>
                             </div>
 
                             <div class="flex items-center gap-2">
                                 <input type="text" id="d2-input-a" autocomplete="off"
-                                       class="flex-grow dark:bg-slate-900 bg-slate-50 border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-semibold text-base sm:text-lg rounded-xl px-3.5 py-1.5 outline-none focus:border-indigo-500">
+                                       class="w-44 sm:w-56 dark:bg-slate-900 bg-slate-50 border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-semibold text-base sm:text-lg rounded-xl px-3.5 py-1.5 outline-none focus:border-indigo-500">
                                 
                                 <button onclick="checkD2PartA()" id="d2-submit-a" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base px-3.5 py-1.5 rounded-xl transition shadow-sm flex items-center justify-center gap-1.5 shrink-0">
                                     <i class="fa-solid fa-paper-plane"></i>
                                     <span>Rätta</span>
+                                </button>
+                            </div>
+
+                            <!-- SNABB BUTTONS DIRECTLY UNDER INPUT BOX a) -->
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="insertD2Prefix('a', 'fn')" id="d2-a-fn-btn" class="px-2.5 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold text-xs sm:text-sm transition shadow-sm">
+                                    K() =
+                                </button>
+                                <button type="button" onclick="insertD2Prefix('a', 'var')" id="d2-a-var-btn" class="px-2.5 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold text-xs sm:text-sm transition shadow-sm">
+                                    x =
                                 </button>
                             </div>
 
@@ -517,30 +527,32 @@
                             </div>
                         </div>
 
-                        <!-- DELUPPGIFT b) INPUT + IMMEDIATE TOLKNING (HIDDEN UNTIL a) IS SOLVED & INTERPRETED) -->
+                        <!-- DELUPPGIFT b) INPUT + SNABB BUTTONS UNDERNEATH + IMMEDIATE TOLKNING (HIDDEN UNTIL a) IS SOLVED & INTERPRETED) -->
                         <div id="d2-row-b" class="hidden space-y-1.5 pt-2 border-t dark:border-slate-800/80 border-slate-200">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs sm:text-sm font-semibold dark:text-slate-200 text-slate-800 flex items-center gap-1.5">
                                     <span class="px-1.5 py-0.5 rounded bg-indigo-600/20 dark:text-indigo-300 text-indigo-700 border border-indigo-500/40 text-xs font-bold">b)</span>
                                     <span id="d2-label-b">Svar på b):</span>
                                 </span>
-                                <div class="flex gap-1.5">
-                                    <button type="button" onclick="insertD2Prefix('b', 'fn')" id="d2-b-fn-btn" class="px-2.5 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold text-xs sm:text-sm transition shadow-sm">
-                                        K() =
-                                    </button>
-                                    <button type="button" onclick="insertD2Prefix('b', 'var')" id="d2-b-var-btn" class="px-2.5 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold text-xs sm:text-sm transition shadow-sm">
-                                        x =
-                                    </button>
-                                </div>
                             </div>
 
                             <div class="flex items-center gap-2">
                                 <input type="text" id="d2-input-b" autocomplete="off"
-                                       class="flex-grow dark:bg-slate-900 bg-slate-50 border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-semibold text-base sm:text-lg rounded-xl px-3.5 py-1.5 outline-none focus:border-indigo-500">
+                                       class="w-44 sm:w-56 dark:bg-slate-900 bg-slate-50 border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-semibold text-base sm:text-lg rounded-xl px-3.5 py-1.5 outline-none focus:border-indigo-500">
                                 
                                 <button onclick="checkD2PartB()" id="d2-submit-b" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base px-3.5 py-1.5 rounded-xl transition shadow-sm flex items-center justify-center gap-1.5 shrink-0">
                                     <i class="fa-solid fa-paper-plane"></i>
                                     <span>Rätta</span>
+                                </button>
+                            </div>
+
+                            <!-- SNABB BUTTONS DIRECTLY UNDER INPUT BOX b) -->
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="insertD2Prefix('b', 'fn')" id="d2-b-fn-btn" class="px-2.5 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold text-xs sm:text-sm transition shadow-sm">
+                                    K() =
+                                </button>
+                                <button type="button" onclick="insertD2Prefix('b', 'var')" id="d2-b-var-btn" class="px-2.5 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold text-xs sm:text-sm transition shadow-sm">
+                                    x =
                                 </button>
                             </div>
 
@@ -706,11 +718,19 @@
                     </div>
 
                     <!-- PROGRESSIVE ALGEBRAIC HINT BOX -->
-                    <div id="f5-hint-box" class="hidden dark:bg-amber-950/60 bg-amber-50 border border-amber-500/60 rounded-xl p-3 text-sm dark:text-amber-200 text-amber-950 space-y-1">
-                        <div class="font-bold text-xs uppercase tracking-wider dark:text-amber-400 text-amber-800 flex items-center gap-1.5">
-                            <i class="fa-solid fa-lightbulb"></i> Uppställning
+                    <div class="space-y-2">
+                        <div id="f5-hint-box" class="hidden dark:bg-amber-950/60 bg-amber-50 border border-amber-500/60 rounded-xl p-3 text-sm dark:text-amber-200 text-amber-950 space-y-1">
+                            <div class="font-bold text-xs uppercase tracking-wider dark:text-amber-400 text-amber-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lightbulb"></i> Uppställning
+                            </div>
+                            <p id="f5-hint-text" class="font-normal leading-snug"></p>
                         </div>
-                        <p id="f5-hint-text" class="font-normal leading-snug"></p>
+
+                        <!-- ANTECKNINGSBOK REMINDER -->
+                        <div class="dark:bg-indigo-950/50 bg-indigo-50 border border-indigo-400/50 dark:border-indigo-700/70 rounded-xl px-3 py-2 text-xs sm:text-sm dark:text-indigo-200 text-indigo-950 flex items-start gap-2">
+                            <i class="fa-solid fa-book dark:text-indigo-400 text-indigo-600 mt-0.5 shrink-0"></i>
+                            <span class="font-normal leading-snug">Skriv alltid din <strong>uppställning eller ekvation i din anteckningsbok</strong> innan du räknar ut svaret.</span>
+                        </div>
                     </div>
                 </div>
 
@@ -1800,10 +1820,10 @@
         let demoX = 3;
         let isDemoDragging = false;
 
-        // Fas 1 State (10/10 rapid-fire variable vs function value in textuppgifter)
+        // Fas 1 State (8/8 rapid-fire variable vs function value in textuppgifter)
         let f0Current = null;
         let f0Score = 0;
-        let f0Target = 10;
+        let f0Target = 8;
         let f0Answered = false;
         let f0MilestoneShown = false;
         let f0TypeQueue = [];
@@ -2583,10 +2603,10 @@
             window.addEventListener('touchend', () => { isDemoDragging = false; });
         }
 
-        /* ---------------- TAB 1: FAS 1 — 1. Vilket värde? (10 RAPID-FIRE TEXTUPPGIFTER) ---------------- */
+        /* ---------------- TAB 1: FAS 1 — 1. Vilket värde? (8 RAPID-FIRE TEXTUPPGIFTER) ---------------- */
         function generateFas0Problem() {
-            const type = drawNextBalancedType(f0TypeQueue, f0RecentTypes, 'givenX', 'givenY', 5);
-            const direction = drawNextBalancedType(f0DirQueue, f0RecentDirs, 'inc', 'dec', 5);
+            const type = drawNextBalancedType(f0TypeQueue, f0RecentTypes, 'givenX', 'givenY', 4);
+            const direction = drawNextBalancedType(f0DirQueue, f0RecentDirs, 'inc', 'dec', 4);
             const inst = createRandomLinearInstance(f0LastScenarioId, true, direction);
             if (type === 'givenY' && inst.x === 0) {
                 inst.x = pickRandom(inst.tpl.xRange);
