@@ -393,7 +393,6 @@
         let ch = orig[i];
         if (ch === "*") ch = "·";
         if (ch === "-" && i > 0) {
-          // Check if binary minus (preceded by digit, variable, or closing paren)
           const prevNonSpace = formatted.trimEnd().slice(-1);
           if (/[0-9a-zA-Z)]/.test(prevNonSpace)) {
             ch = "−";
@@ -402,13 +401,11 @@
 
         const isBinaryOp = ch === "=" || ch === "+" || ch === "−" || ch === "·";
         if (isBinaryOp) {
-          // Ensure space before operator if preceded by non-space
           if (formatted.length > 0 && formatted[formatted.length - 1] !== " ") {
             formatted += " ";
             if (i < pos) newCursor++;
           }
           formatted += ch;
-          // Ensure space after operator if next char in orig isn't space or end
           const nextOrig = orig[i + 1];
           if (nextOrig !== undefined && nextOrig !== " ") {
             formatted += " ";
@@ -419,7 +416,6 @@
         }
       }
 
-      // Collapse accidental double spaces
       let cleaned = "";
       let adjustedCursor = newCursor;
       for (let i = 0; i < formatted.length; i++) {
@@ -1953,7 +1949,6 @@
       let parsedType = null;
       let parsedNum = NaN;
 
-      // Check Fn(var)= BEFORE var=
       if (norm.startsWith(fnPrefix)) {
         parsedType = "solve_x";
         parsedNum = parseSvNum(norm.slice(fnPrefix.length));
@@ -2532,18 +2527,35 @@
     }
 
     document.addEventListener("keydown", e => {
-      if (e.shiftKey && e.key.toLowerCase() === "l") {
+      const key = e.key.toLowerCase();
+
+      // Shift + L: Unlock and forward through phases
+      if (e.shiftKey && key === "l") {
         e.preventDefault();
         unlockStudent();
-      }
-      if (e.shiftKey && e.key.toLowerCase() === "f" && state.activeTab > 0) {
-        e.preventDefault();
-        unlockStudent();
-        if (state.problemCompleted) {
-          loadNewProblem();
-        } else {
-          registerCorrectAnswer();
+        if (state.activeTab < 5) {
+          const nextTab = state.activeTab + 1;
+          if (nextTab > state.unlockedMaxTab) {
+            state.unlockedMaxTab = nextTab;
+          }
+          switchTab(nextTab);
         }
+      }
+
+      // Shift + F: Forward through questions
+      if (e.shiftKey && key === "f" && state.activeTab > 0) {
+        e.preventDefault();
+        unlockStudent();
+        const tab = state.activeTab;
+        if (!state.problemCompleted) {
+          state.milestones[tab] = (state.milestones[tab] || 0) + 1;
+          if (state.milestones[tab] >= 5 && tab === state.unlockedMaxTab && state.unlockedMaxTab < 5) {
+            state.unlockedMaxTab = tab + 1;
+            updateTabButtons();
+          }
+          updateMilestoneUI();
+        }
+        loadNewProblem();
       }
     });
 
